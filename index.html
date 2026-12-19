@@ -7,21 +7,26 @@
   <meta name="description" content="Sistema de pedidos con QR para restaurantes. Carta digital, verificación de pagos con OCR, pantalla de cocina y gestión de personal — completamente autoalojado con Docker." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/icon.png" />
+  <meta name="theme-color" content="#c8431f" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --green:      #059669;
-      --green-dark: #047857;
-      --green-pale: #D1FAE5;
-      --gray-50:    #F9FAFB;
-      --gray-100:   #F3F4F6;
-      --gray-200:   #E5E7EB;
-      --gray-400:   #9CA3AF;
-      --gray-600:   #4B5563;
-      --gray-800:   #1F2937;
-      --gray-900:   #111827;
+      /* "terracota y café" — the app's own palette (the --green names are kept so every rule follows) */
+      --green:      #c8431f;
+      --green-dark: #a33417;
+      --green-pale: #ffe8dc;
+      --gray-50:    #fbf7f1;
+      --gray-100:   #f4ede4;
+      --gray-200:   #e8ddd0;
+      --gray-400:   #a8998a;
+      --gray-600:   #6b5d50;
+      --gray-700:   #4f433a;
+      --gray-800:   #2e2520;
+      --gray-900:   #1f1813;
+      --terracota:  linear-gradient(135deg, #f2744a, #e2552c 50%, #b93a1c);
       --white:      #FFFFFF;
       --radius:     12px;
     }
@@ -29,7 +34,7 @@
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Geist', system-ui, sans-serif;
       color: var(--gray-800);
       background: var(--white);
       line-height: 1.6;
@@ -120,7 +125,7 @@
 
     .hero-badge {
       display: inline-flex; align-items: center; gap: 6px;
-      background: var(--green-pale); border: 1px solid #05996960;
+      background: var(--green-pale); border: 1px solid #c8431f40;
       color: var(--green-dark); font-size: 0.8rem; font-weight: 600;
       padding: 4px 12px; border-radius: 999px; margin-bottom: 1.5rem;
     }
@@ -152,7 +157,7 @@
       padding: 2.5rem 2rem;
     }
     .flow-inner {
-      max-width: 900px; margin: 0 auto;
+      max-width: 1100px; margin: 0 auto;
       display: flex; align-items: center; justify-content: center;
       gap: 0; flex-wrap: wrap;
     }
@@ -296,7 +301,7 @@
       margin-top: 2.5rem; overflow-x: auto;
     }
     .code-block pre {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: 0.875rem; line-height: 1.7; color: #E6EDF3;
     }
     .code-block .cm { color: #8B949E; }
@@ -388,7 +393,7 @@
       display: flex; align-items: center; gap: 0.75rem;
       background: #1a1a2e; color: var(--white);
       border: none; border-radius: 10px; padding: 0.75rem 1rem;
-      cursor: pointer; width: 100%; font-family: 'Inter', sans-serif;
+      cursor: pointer; width: 100%; font-family: 'Geist', system-ui, sans-serif;
       font-size: 0.9rem; font-weight: 600; transition: opacity 0.15s;
     }
     .deuna-btn:hover { opacity: 0.85; }
@@ -432,7 +437,7 @@
     .modal-close {
       display: block; margin: 1rem auto 0; padding: 0.5rem 1.5rem;
       background: var(--gray-100); border: none; border-radius: 8px;
-      font-family: 'Inter', sans-serif; font-size: 0.875rem; font-weight: 600;
+      font-family: 'Geist', system-ui, sans-serif; font-size: 0.875rem; font-weight: 600;
       cursor: pointer; color: var(--gray-700);
     }
     .modal-close:hover { background: var(--gray-200); }
@@ -461,6 +466,57 @@
       .hero { padding: 4rem 1.25rem 3.5rem; }
       .section { padding: 3.5rem 1.25rem; }
     }
+
+    /* ── "terracota y café" layer ── */
+    body { background: var(--gray-50); }
+    h1, h2, h3, .section-title { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.01em; }
+    .hero h1, .section-title { font-weight: 600; }
+    .brand-icon { display: inline-flex; }
+    .nav-links a.btn-primary, .nav-mobile a.btn-primary { color: #fff; }
+    .brand-icon .cat { width: 32px; height: 32px; display: block; }
+    .nav-brand span:last-child, footer .footer-brand span:last-child { font-family: 'Fraunces', Georgia, serif; font-weight: 600; }
+    nav { background: rgba(251,247,241,.92); }
+    .btn-primary, .service-cta-primary {
+      background: var(--terracota); color: #fff;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), 0 8px 22px -8px rgb(200 67 31 / .55);
+    }
+    .btn-primary:hover, .service-cta-primary:hover { background: var(--terracota); filter: brightness(1.06); transform: translateY(-1px); }
+    .hero {
+      position: relative; overflow: hidden; color: #fff;
+      background:
+        radial-gradient(60% 50% at 85% 0%, rgb(226 85 44 / .45), transparent 70%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23ffc9a8' stroke-opacity='.07'%3E%3Cpath d='M24 4 44 24 24 44 4 24Z'/%3E%3Ccircle cx='24' cy='24' r='5'/%3E%3C/g%3E%3C/svg%3E"),
+        #1f1813;
+      padding-bottom: 0;
+    }
+    .hero > * { position: relative; }
+    .hero-glow { position: absolute !important; border-radius: 999px; filter: blur(60px); pointer-events: none; }
+    .hero-glow.g1 { width: 380px; height: 380px; left: -120px; top: 40px; background: rgb(226 85 44 / .35); }
+    .hero-glow.g2 { width: 320px; height: 320px; right: -80px; bottom: 80px; background: rgb(244 165 42 / .18); }
+    .hero h1 { color: #fff; }
+    .hero h1 .highlight { background: var(--terracota); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { color: rgb(255 255 255 / .72); }
+    .hero-badge { background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .15); color: #f4a52a; }
+    .hero .btn-outline { color: #fff; border-color: rgb(255 255 255 / .25); }
+    .hero .btn-outline:hover { border-color: #fff; color: #fff; }
+    .hero-meta { color: rgb(255 255 255 / .55); }
+    .hero-phones { display: flex; justify-content: center; align-items: flex-start; gap: 1.5rem; margin-top: 3.5rem; height: 430px; overflow: hidden; }
+    .hero-phones .ph { width: 230px; border-radius: 28px; border: 6px solid #2e2520; box-shadow: 0 30px 60px -20px rgb(0 0 0 / .6); background: #fbf7f1; }
+    .hero-phones .ph-c { width: 260px; }
+    .hero-phones .ph-l { transform: translateY(50px) rotate(-4deg); }
+    .hero-phones .ph-r { transform: translateY(50px) rotate(4deg); }
+    @media (max-width: 760px) { .hero-phones .ph-l, .hero-phones .ph-r { display: none; } .hero-phones { height: 380px; } }
+    .flow-strip { background: #2e2520; }
+    .feature-card, .usecase, .service-card { border-radius: 20px; }
+    .feature-card:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -12px rgb(34 28 24 / .22); }
+    .screens figure { margin: 0; }
+    .screens img { display: block; width: 100%; border-radius: 18px; box-shadow: 0 2px 4px rgb(34 28 24 / .06), 0 24px 48px -18px rgb(34 28 24 / .35); border: 1px solid var(--gray-200); }
+    .screens figcaption { margin-top: .75rem; font-size: .9rem; color: var(--gray-600); }
+    .shot-wide { margin-top: 2.5rem !important; }
+    .shot-pair { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.75rem; margin-top: 2rem; align-items: start; }
+    @media (max-width: 760px) { .shot-pair { grid-template-columns: 1fr; } }
+    .opensource { background: var(--terracota); }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
@@ -469,7 +525,7 @@
 <nav>
   <div class="nav-inner">
     <a href="#" class="nav-brand">
-      <span class="brand-icon">🍽️</span>
+      <span class="brand-icon"><svg class="cat" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2744a"/><stop offset=".5" stop-color="#e2552c"/><stop offset="1" stop-color="#b93a1c"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#gt)"/><path d="M12 33c0-6.5 5.4-11.5 12-11.5S36 26.5 36 33c0 4.4-5.4 7-12 7s-12-2.6-12-7Z" fill="#fbf7f1"/><path d="M13.2 27.5 12 12.5l9 8.2M34.8 27.5 36 12.5l-9 8.2" fill="#fbf7f1"/><ellipse cx="19.5" cy="30" rx="1.7" ry="2.3" fill="#221c18"/><ellipse cx="28.5" cy="30" rx="1.7" ry="2.3" fill="#221c18"/><path d="M22.6 33.6h2.8L24 35.2Z" fill="#e2552c"/></svg></span>
       <span>ElGatoMenu</span>
     </a>
     <div class="nav-links">
@@ -500,11 +556,10 @@
 
 <!-- ── HERO ── -->
 <section class="hero">
-  <div class="hero-badge">
-    <span>🍽️</span> Open source · Autoalojado
-  </div>
+  <div class="hero-glow g1"></div><div class="hero-glow g2"></div>
+  <div class="hero-badge">Open source · Autoalojado · Hecho en Ecuador</div>
   <h1>Pedidos con QR para tu restaurante,<br/><span class="highlight">en tu propio servidor</span></h1>
-  <p>Los clientes escanean, piden y pagan desde su celular. Tú ves cada orden en tiempo real, verificas el pago y la cocina empieza. Sin suscripciones, sin internet obligatorio, sin intermediarios.</p>
+  <p>Los clientes escanean, piden y pagan desde su celular. Tú ves cada pedido al instante con la foto del comprobante, confirmas el pago y la cocina lo recibe solo. Sin suscripciones, sin internet obligatorio, sin intermediarios.</p>
   <div class="hero-actions">
     <a href="pages/install.html" class="btn btn-primary">⬇ Instalar en minutos</a>
     <a href="https://github.com/mnavas/elgatomenu" class="btn btn-outline" target="_blank">Ver en GitHub →</a>
@@ -515,6 +570,11 @@
     <span>📱 Sin app — solo el navegador</span>
     <span>🌍 IVA y moneda configurables</span>
     <span>📄 MIT License</span>
+  </div>
+  <div class="hero-phones">
+    <img src="assets/screens/order.png" alt="Resumen del pedido en tres pasos" class="ph ph-l" loading="lazy" />
+    <img src="assets/screens/menu.png" alt="Carta digital en el celular" class="ph ph-c" />
+    <img src="assets/screens/ready.png" alt="El cliente ve que su pedido está listo" class="ph ph-r" loading="lazy" />
   </div>
 </section>
 
@@ -559,6 +619,29 @@
   </div>
 </div>
 
+<!-- ── SCREENS ── -->
+<section class="section screens" id="screens">
+  <div class="section-inner">
+    <div class="section-label">En pantalla</div>
+    <h2 class="section-title">Así se ve en tu restaurante</h2>
+    <p class="section-sub">El panel del dueño, la pantalla de cocina y el código QR de cada mesa. Todo se actualiza solo, sin recargar.</p>
+    <figure class="shot-wide">
+      <img src="assets/screens/orders.png" alt="Panel de pedidos con estadísticas y tarjetas de pedido" loading="lazy" />
+      <figcaption><strong>Pedidos.</strong> Lo que puedes cobrar o verificar va primero. Cada tarjeta trae los platos, el total y la foto del comprobante.</figcaption>
+    </figure>
+    <div class="shot-pair">
+      <figure>
+        <img src="assets/screens/kitchen.png" alt="Pantalla de cocina oscura con tickets grandes" loading="lazy" />
+        <figcaption><strong>Cocina.</strong> Letra grande, del más antiguo al más nuevo, y el tiempo de espera se pone rojo a los 20 minutos.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/screens/qr.png" alt="Código QR de la mesa 7 listo para imprimir" loading="lazy" />
+        <figcaption><strong>Código QR por mesa.</strong> El pedido llega con el número de mesa puesto.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- ── FEATURES ── -->
 <section class="section features" id="features">
   <div class="section-inner">
@@ -573,7 +656,7 @@
       <div class="feature-card">
         <div class="feature-icon">📋</div>
         <h3>Carta digital con QR</h3>
-        <p>Cada mesa tiene su QR. El cliente abre la carta en su celular sin instalar nada — solo el navegador. Fotos, descripciones y precios con IVA o sin él.</p>
+        <p>Imprime un QR para todo el local o uno por mesa (el pedido llega con la mesa puesta). El cliente abre la carta en el navegador, sin instalar nada: fotos, descripciones y precios con IVA.</p>
       </div>
 
       <div class="feature-card">
@@ -592,14 +675,14 @@
 
       <div class="feature-card">
         <div class="feature-icon">⚡</div>
-        <h3>Tiempo real sin recargar</h3>
-        <p>Las órdenes aparecen en el dashboard y en la cocina al instante, vía WebSocket. No es necesario refrescar la página.</p>
+        <h3>Todo en vivo, sin recargar</h3>
+        <p>Los pedidos aparecen en el panel y en la cocina al instante, con sus platos. El cliente ve en su celular cómo su pedido pasa de "pago confirmado" a "¡listo!".</p>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon">📸</div>
         <h3>Verificación de comprobantes con OCR</h3>
-        <p>El cliente sube el screenshot del pago. El sistema lee el monto y el ID de transacción automáticamente y avisa si algo no coincide.</p>
+        <p>El cliente sube la captura del pago. El sistema lee el monto y el ID de transacción y avisa si algo no coincide. La foto está a un toque en la tarjeta del pedido.</p>
       </div>
 
       <div class="feature-card">
@@ -617,7 +700,7 @@
       <div class="feature-card">
         <div class="feature-icon">👨‍🍳</div>
         <h3>Pantalla de cocina</h3>
-        <p>Opcional. Muestra cada orden verificada en tiempo real — número, mesa, platos y tiempo de espera. El cocinero toca "Listo" cuando termina.</p>
+        <p>Opcional, pensada para una tablet: fondo oscuro, letra grande, pedidos del más antiguo al más nuevo y un reloj de espera. El cocinero toca "Listo para servir" y el cliente se entera.</p>
       </div>
 
       <div class="feature-group-label">Gestión y configuración</div>
@@ -668,15 +751,15 @@
       </div>
       <div class="usecase">
         <h3>📦 Llegan los pedidos</h3>
-        <p>Las órdenes aparecen en el panel en tiempo real. Cada tarjeta muestra los platos, el total y el método de pago.</p>
+        <p>Los pedidos aparecen solos en el panel. Cada tarjeta muestra los platos, el total, el método de pago y la foto del comprobante.</p>
       </div>
       <div class="usecase">
         <h3>🔍 Verificación</h3>
-        <p>Para pagos digitales el OCR lee el comprobante automáticamente. Aprueba o rechaza con un clic. El sistema alerta si detecta fraude.</p>
+        <p>Para pagos digitales el OCR lee el comprobante y tú lo confirmas con la foto a la vista. Efectivo o tarjeta: "Ya cobré". El sistema alerta si detecta fraude.</p>
       </div>
       <div class="usecase">
         <h3>👨‍🍳 Cocina</h3>
-        <p>Al verificar, la orden llega a la pantalla de cocina. El equipo la ve y marca "Listo" cuando está lista para servir.</p>
+        <p>Al confirmar el pago, el pedido llega a la cocina al instante. Al marcarlo "Listo para servir", el celular del cliente lo anuncia.</p>
       </div>
       <div class="usecase">
         <h3>🌙 Cierre</h3>
@@ -756,7 +839,7 @@ cd elgatomenu
     <div style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:1rem;">
       <div style="flex:1;min-width:220px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:1.25rem;">
         <div style="font-size:0.8rem;font-weight:700;color:var(--green);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.05em;">Comandos de gestión</div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:#9CA3AF;line-height:2;">
+        <div style="font-family:'Geist Mono',monospace;font-size:0.78rem;color:#9CA3AF;line-height:2;">
           ./elgatomenu start &nbsp;&nbsp;&nbsp;&nbsp;· iniciar<br>
           ./elgatomenu stop &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;· detener<br>
           ./elgatomenu restart &nbsp;&nbsp;· reiniciar<br>
@@ -893,7 +976,7 @@ cd elgatomenu
 <!-- ── FOOTER ── -->
 <footer>
   <div class="footer-brand">
-    <span class="brand-icon">🍽️</span>
+    <span class="brand-icon"><svg class="cat" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2744a"/><stop offset=".5" stop-color="#e2552c"/><stop offset="1" stop-color="#b93a1c"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#gt)"/><path d="M12 33c0-6.5 5.4-11.5 12-11.5S36 26.5 36 33c0 4.4-5.4 7-12 7s-12-2.6-12-7Z" fill="#fbf7f1"/><path d="M13.2 27.5 12 12.5l9 8.2M34.8 27.5 36 12.5l-9 8.2" fill="#fbf7f1"/><ellipse cx="19.5" cy="30" rx="1.7" ry="2.3" fill="#221c18"/><ellipse cx="28.5" cy="30" rx="1.7" ry="2.3" fill="#221c18"/><path d="M22.6 33.6h2.8L24 35.2Z" fill="#e2552c"/></svg></span>
     <span>ElGatoMenu</span>
   </div>
   <p>Sistema de pedidos con QR para restaurantes · Autoalojado con Docker</p>

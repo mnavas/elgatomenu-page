@@ -7,18 +7,19 @@
   <meta name="description" content="Todo lo que necesitas para operar ElGatoMenu durante un día normal de servicio. Dashboard, verificación de pagos, cocina y más." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" href="../assets/icon.png" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --green: #059669; --green-dark: #047857; --green-pale: #D1FAE5;
-      --gray-50: #F9FAFB; --gray-100: #F3F4F6; --gray-200: #E5E7EB;
-      --gray-400: #9CA3AF; --gray-600: #4B5563; --gray-700: #374151;
-      --gray-800: #1F2937; --gray-900: #111827; --white: #FFFFFF; --radius: 12px;
+      --green: #c8431f; --green-dark: #a33417; --green-pale: #ffe8dc;
+      --gray-50: #fbf7f1; --gray-100: #f4ede4; --gray-200: #e8ddd0;
+      --gray-400: #a8998a; --gray-600: #6b5d50; --gray-700: #4f433a;
+      --gray-800: #2e2520; --gray-900: #1f1813; --white: #FFFFFF; --radius: 12px;
       --blue: #2563EB; --blue-pale: #EFF6FF;
     }
     html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', sans-serif; color: var(--gray-800); background: var(--white); line-height: 1.6; }
+    body { font-family: 'Geist', system-ui, sans-serif; color: var(--gray-800); background: var(--white); line-height: 1.6; }
     nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--gray-200); }
     .nav-inner { padding: 0 2rem; height: 60px; display: flex; align-items: center; justify-content: space-between; }
     .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
@@ -44,7 +45,7 @@
     .btn-primary { background: var(--green); color: var(--white); }
     .btn-primary:hover { background: var(--green-dark); }
     .page-header { background: linear-gradient(160deg, var(--green-pale) 0%, var(--white) 60%); padding: 4rem 2rem 3rem; text-align: center; }
-    .page-header .badge { display: inline-flex; align-items: center; gap: 6px; background: var(--green-pale); border: 1px solid #05996960; color: var(--green-dark); font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin-bottom: 1.25rem; }
+    .page-header .badge { display: inline-flex; align-items: center; gap: 6px; background: var(--green-pale); border: 1px solid #c8431f40; color: var(--green-dark); font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin-bottom: 1.25rem; }
     .page-header h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 800; color: var(--gray-900); line-height: 1.2; margin-bottom: 1rem; }
     .page-header p { font-size: 1.05rem; color: var(--gray-600); max-width: 540px; margin: 0 auto; }
     .toc-bar { background: var(--gray-50); border-bottom: 1px solid var(--gray-200); padding: 0 2rem; overflow-x: auto; white-space: nowrap; }
@@ -59,8 +60,8 @@
     .doc-section > p, .doc-section .lead { font-size: 0.975rem; color: var(--gray-600); max-width: 680px; line-height: 1.7; margin-bottom: 1.25rem; }
     .doc-section p { font-size: 0.975rem; color: var(--gray-600); line-height: 1.7; margin-bottom: 0.75rem; }
     .code-wrap { background: #0D1117; border: 1px solid #30363D; border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-top: 0.75rem; overflow-x: auto; }
-    .code-wrap pre { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; line-height: 1.75; color: #E6EDF3; white-space: pre; }
-    .callout { display: flex; gap: 0.75rem; background: var(--green-pale); border: 1px solid #6EE7B740; border-left: 3px solid var(--green); border-radius: 0 var(--radius) var(--radius) 0; padding: 1rem 1.25rem; margin-top: 1.25rem; font-size: 0.875rem; color: var(--gray-700); line-height: 1.6; }
+    .code-wrap pre { font-family: 'Geist Mono', monospace; font-size: 0.82rem; line-height: 1.75; color: #E6EDF3; white-space: pre; }
+    .callout { display: flex; gap: 0.75rem; background: var(--green-pale); border: 1px solid #c8431f40; border-left: 3px solid var(--green); border-radius: 0 var(--radius) var(--radius) 0; padding: 1rem 1.25rem; margin-top: 1.25rem; font-size: 0.875rem; color: var(--gray-700); line-height: 1.6; }
     .callout-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
     .callout-info { background: var(--blue-pale); border-color: #BFDBFE; border-left-color: var(--blue); }
     .callout-warn { background: #FFFBEB; border-color: #FDE68A; border-left-color: #D97706; }
@@ -69,7 +70,7 @@
     .border-table th { background: var(--gray-50); padding: 0.6rem 1rem; text-align: left; font-weight: 600; border-bottom: 2px solid var(--gray-200); }
     .border-table td { padding: 0.6rem 1rem; border-bottom: 1px solid var(--gray-100); color: var(--gray-700); vertical-align: top; }
     .border-table tr:last-child td { border-bottom: none; }
-    .order-card-demo { background: var(--gray-900); border-radius: var(--radius); padding: 1.5rem; margin-top: 1.25rem; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; line-height: 1.7; color: #E6EDF3; }
+    .order-card-demo { background: var(--gray-900); border-radius: var(--radius); padding: 1.5rem; margin-top: 1.25rem; font-family: 'Geist Mono', monospace; font-size: 0.78rem; line-height: 1.7; color: #E6EDF3; }
     .flow-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.25rem; }
     .flow-item { display: flex; gap: 0.75rem; align-items: flex-start; background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 1rem 1.25rem; font-size: 0.875rem; }
     .flow-item .fi-icon { font-size: 1.1rem; flex-shrink: 0; }
@@ -85,13 +86,22 @@
     footer nav a { font-size: 0.8rem; color: var(--gray-400); text-decoration: none; }
     footer nav a:hover { color: var(--white); }
     @media (max-width: 768px) { .nav-inner { padding: 0 1.25rem; } .nav-links { display: none; } .nav-hamburger { display: flex; } .page-header { padding: 3rem 1.25rem 2rem; } .page-body { padding: 2.5rem 1.25rem 4rem; } }
+
+    /* ── "terracota y café" layer (matches the app) ── */
+    body { background: #fbf7f1; }
+    h1, h2, h3, .hero-title { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.01em; }
+    .brand-icon { display: inline-flex; }
+    .brand-icon .cat { width: 32px; height: 32px; display: block; }
+    .nav-brand span:last-child, .footer-brand span:last-child { font-family: 'Fraunces', Georgia, serif; font-weight: 600; }
+    nav { background: rgba(251,247,241,.92) !important; }
+    .btn-primary { background: linear-gradient(135deg, #f2744a, #e2552c 50%, #b93a1c) !important; color: #fff !important; box-shadow: 0 8px 22px -8px rgb(200 67 31 / .55); }
   </style>
 </head>
 <body>
 
 <nav>
   <div class="nav-inner">
-    <a href="../index.html" class="nav-brand"><span class="brand-icon">🍽️</span><span>ElGatoMenu</span></a>
+    <a href="../index.html" class="nav-brand"><span class="brand-icon"><svg class="cat" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2744a"/><stop offset=".5" stop-color="#e2552c"/><stop offset="1" stop-color="#b93a1c"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#gt)"/><path d="M12 33c0-6.5 5.4-11.5 12-11.5S36 26.5 36 33c0 4.4-5.4 7-12 7s-12-2.6-12-7Z" fill="#fbf7f1"/><path d="M13.2 27.5 12 12.5l9 8.2M34.8 27.5 36 12.5l-9 8.2" fill="#fbf7f1"/><ellipse cx="19.5" cy="30" rx="1.7" ry="2.3" fill="#221c18"/><ellipse cx="28.5" cy="30" rx="1.7" ry="2.3" fill="#221c18"/><path d="M22.6 33.6h2.8L24 35.2Z" fill="#e2552c"/></svg></span><span>ElGatoMenu</span></a>
     <div class="nav-links">
       <a href="../index.html#features">Funciones</a>
       <a href="install.html">Instalación</a>
@@ -117,7 +127,7 @@
 </nav>
 
 <div class="page-header">
-  <div class="badge">🍽️ Uso diario</div>
+  <div class="badge">Uso diario</div>
   <h1>Un día de servicio con ElGatoMenu</h1>
   <p>Todo lo que necesitas saber para operar ElGatoMenu durante el servicio — sin necesidad de conocimientos técnicos.</p>
 </div>
@@ -150,96 +160,100 @@
   <section class="doc-section" id="customer">
     <h2>Lo que ve el cliente</h2>
     <div class="flow-list">
-      <div class="flow-item"><span class="fi-icon">1️⃣</span><span class="fi-body"><strong>El cliente escanea el QR en la mesa.</strong> Accede a la carta con el nombre de tu restaurante, categorías, platos con fotos, descripciones y precios.</span></div>
-      <div class="flow-item"><span class="fi-icon">2️⃣</span><span class="fi-body"><strong>El cliente arma su pedido.</strong> Toca <strong>+</strong> en cada plato, ajusta cantidades, y toca <strong>Ver pedido</strong> (botón verde en la parte inferior) para revisar.</span></div>
-      <div class="flow-item"><span class="fi-icon">3️⃣</span><span class="fi-body"><strong>El cliente confirma el pedido.</strong> Elige mesa o para llevar, número de mesa (si es en sitio) y método de pago. El total mostrado incluye todos los impuestos y cargos.</span></div>
-      <div class="flow-item"><span class="fi-icon">4️⃣</span><span class="fi-body"><strong>Pago digital (DeUna, Sipi, Transferencia).</strong> El cliente ve el monto exacto (copiado al portapapeles automáticamente), el QR o datos de cuenta y un temporizador de 15 minutos. Completa el pago en su app, toma un screenshot y lo sube a ElGatoMenu.</span></div>
-      <div class="flow-item"><span class="fi-icon">5️⃣</span><span class="fi-body"><strong>Pago en efectivo o tarjeta.</strong> No necesita subir nada. El pedido aparece en tu dashboard de inmediato y el cliente se acerca a la caja a pagar.</span></div>
-      <div class="flow-item"><span class="fi-icon">6️⃣</span><span class="fi-body"><strong>Seguimiento en vivo.</strong> El cliente ve el estado en tiempo real: Pendiente → Verificado → En cocina. La pantalla se actualiza automáticamente cuando verificas el pago.</span></div>
+      <div class="flow-item"><span class="fi-icon">1️⃣</span><span class="fi-body"><strong>El cliente escanea el QR en la mesa.</strong> Ve el nombre de tu restaurante arriba, una barra de categorías (toca una para saltar a ella) y cada plato con foto, descripción y precio.</span></div>
+      <div class="flow-item"><span class="fi-icon">2️⃣</span><span class="fi-body"><strong>Arma su pedido.</strong> Toca <strong>+</strong> en cada plato; aparece un selector <strong>− / +</strong> para la cantidad. Abajo, una barra muestra cuántos platos lleva y el total. <strong>Ver mi pedido</strong> abre el resumen.</span></div>
+      <div class="flow-item"><span class="fi-icon">3️⃣</span><span class="fi-body"><strong>Confirma en tres pasos.</strong> <em>Lo que pediste</em> (con IVA y servicio incluidos) · <em>¿Dónde comes?</em> (<strong>En mi mesa</strong> con su número, o <strong>Para llevar</strong>) · <em>¿Cómo pagas?</em>. Luego <strong>Confirmar pedido</strong>. Si escaneó el QR propio de una mesa, el número ya viene puesto.</span></div>
+      <div class="flow-item"><span class="fi-icon">4️⃣</span><span class="fi-body"><strong>Pago digital (DeUna, Sipi, Transferencia).</strong> Ve su número de pedido, una cuenta regresiva de 15 minutos (se pone ámbar en los últimos 2), tu QR o datos de cuenta con botones <strong>Copiar</strong> (dicen "Copiado" solo si de verdad copió) y tres pasos: pagar en su app y subir la captura.</span></div>
+      <div class="flow-item"><span class="fi-icon">5️⃣</span><span class="fi-body"><strong>Efectivo o tarjeta.</strong> No sube nada: ve un número de pedido grande para mostrar en la caja. El pedido aparece en tu panel de inmediato.</span></div>
+      <div class="flow-item"><span class="fi-icon">6️⃣</span><span class="fi-body"><strong>Seguimiento en vivo.</strong> Su página se actualiza sola. Pago digital: Pedido recibido → Comprobante enviado → Verificando pago → En preparación → ¡Listo! · Efectivo o tarjeta: Pedido recibido → Paga en la caja → En preparación → ¡Listo! Cuando la cocina termina, ve <strong>¡Tu pedido está listo!</strong></span></div>
     </div>
   </section>
 
   <hr class="divider" />
 
   <section class="doc-section" id="dashboard">
-    <h2>El dashboard del dueño</h2>
+    <h2>El panel del dueño</h2>
     <p>Abre <code>/dashboard</code>. Esta es tu pantalla principal durante el servicio.</p>
 
-    <h3>Encabezado</h3>
+    <h3>Barra superior</h3>
+    <p>La barra oscura de arriba es la misma en todas las páginas del panel. En el celular las pestañas se deslizan hacia los lados; el ícono de la puerta, a la derecha, cierra sesión.</p>
     <table class="border-table">
-      <thead><tr><th>Ícono / elemento</th><th>Qué abre</th></tr></thead>
+      <thead><tr><th>Pestaña</th><th>Qué abre</th><th>Quién la ve</th></tr></thead>
       <tbody>
-        <tr><td><strong>Badge de política de pago</strong></td><td>Muestra el modo actual — toca para cambiar en Configuración</td></tr>
-        <tr><td><strong>👨‍🍳 Cocina</strong></td><td>Pantalla de cocina (visible solo si está habilitada)</td></tr>
-        <tr><td><strong>🍽️ Carta</strong></td><td>Editor de menú</td></tr>
-        <tr><td><strong>👥</strong></td><td>Gestión de usuarios y equipo (solo admin)</td></tr>
-        <tr><td><strong>⚙️</strong></td><td>Configuración (solo admin)</td></tr>
+        <tr><td><strong>Pedidos</strong></td><td>Cobrar, verificar y seguir pedidos</td><td>Rol Pagos</td></tr>
+        <tr><td><strong>Cocina</strong></td><td>La pantalla de cocina</td><td>Rol Cocina, si está habilitada en Ajustes</td></tr>
+        <tr><td><strong>Carta</strong></td><td>Editor de la carta</td><td>Rol Menú</td></tr>
+        <tr><td><strong>Código QR</strong></td><td>El QR para imprimir, general o por mesa</td><td>Admin</td></tr>
+        <tr><td><strong>Equipo</strong></td><td>Cuentas del personal y qué ve cada uno</td><td>Admin</td></tr>
+        <tr><td><strong>Ajustes</strong></td><td>Datos del local, métodos de pago, impuestos, cocina</td><td>Admin</td></tr>
       </tbody>
     </table>
+    <p style="margin-top:0.75rem;">Bajo el título <strong>Pedidos</strong>, <strong>En vivo</strong> indica que la página se actualiza sola. A la derecha, una etiqueta muestra el modo de pago (<strong>Pago anticipado</strong> o <strong>Pago al final</strong>); se cambia en Ajustes.</p>
 
-    <h3>Barra de estadísticas</h3>
+    <h3>Estadísticas</h3>
     <table class="border-table">
       <thead><tr><th>Tarjeta</th><th>Qué muestra</th></tr></thead>
       <tbody>
-        <tr><td><strong>Cobrado hoy</strong></td><td>Total de órdenes verificadas en el día</td></tr>
-        <tr><td><strong>Por verificar</strong></td><td>Órdenes con comprobante pendiente de revisión</td></tr>
-        <tr><td><strong>Alertas</strong></td><td>Órdenes marcadas como posible fraude</td></tr>
+        <tr><td><strong>Cobrado hoy</strong></td><td>Lo cobrado hoy, incluidos los pedidos que la cocina ya sirvió</td></tr>
+        <tr><td><strong>Por verificar</strong></td><td>Comprobantes esperando tu aprobación (se pone ámbar)</td></tr>
+        <tr><td><strong>Alertas</strong></td><td>Comprobantes que parecen repetidos (se pone rojo)</td></tr>
       </tbody>
     </table>
-    <p style="margin-top:0.75rem;">Todo se actualiza en tiempo real.</p>
 
-    <h3>Colas de órdenes</h3>
-    <p><strong>En modo pago anticipado:</strong> "Pendientes de verificación" (necesitan tu acción) y "En cocina" (verificadas).</p>
-    <p><strong>En modo pago al final:</strong> "Órdenes activas" — la cocina ya empezó; cobras cuando el cliente termina.</p>
+    <h3>Colas de pedidos</h3>
+    <p><strong>En modo pago anticipado:</strong> "Por cobrar o verificar" y "En cocina". Primero aparece lo que puedes resolver ya (un comprobante que revisar, o efectivo o tarjeta que cobrar); después, lo que espera que el cliente pague.</p>
+    <p><strong>En modo pago al final:</strong> "Pedidos activos": la cocina ya empezó y cobras cuando el cliente termina.</p>
   </section>
 
   <hr class="divider" />
 
   <section class="doc-section" id="orders">
-    <h2>Leer y gestionar las órdenes</h2>
+    <h2>Leer y gestionar los pedidos</h2>
 
-    <h3>Cómo leer una tarjeta de orden</h3>
-    <div class="order-card-demo">┌─ #42  Mesa 3  ·  12:34  ────────────────────────────── 🟢 DeUna ─┐
-│                                                                      │
-│  2× Ceviche de camarón           $16.00                             │
-│  1× Jugo de naranja               $2.50                             │
-│                                                                      │
-│  Subtotal $18.50 · IVA $2.78 · Servicio $1.85 · Total $23.13       │
-│                                                                      │
-│  ✅ Comprobante recibido                                             │
-│  OCR: $23.13 ✓ · TX: TXN-8471-B                                    │
-│                                                                      │
-│            [✕ Rechazar]            [✓ Verificar]                   │
-└──────────────────────────────────────────────────────────────────────┘</div>
+    <h3>Cómo leer una tarjeta de pedido</h3>
+    <div class="order-card-demo">┌─────────────────────────────────────────────────────────────┐
+▌ #42   🪑 Mesa 3                            [Por verificar]  │
+▌ 🏛 Transferencia                                             │
+▌                                                              │
+▌ 2× Ceviche de camarón                              $16.00   │
+▌ 1× Jugo de naranja                                  $2.50   │
+▌ - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  │
+▌ Total                                              $23.13   │
+▌                                                              │
+▌ [🖼 Ver comprobante                                     › ] │
+▌ Monto en el comprobante: $23.13 — coincide ✓               │
+▌                                                              │
+▌ [ Pago correcto, a cocina ]      [ Rechazar ]               │
+└─────────────────────────────────────────────────────────────┘</div>
 
     <table class="border-table" style="margin-top:1.25rem;">
       <thead><tr><th>Color del borde izquierdo</th><th>Significado</th></tr></thead>
       <tbody>
         <tr><td>Gris</td><td>Esperando pago</td></tr>
-        <tr><td>Ámbar</td><td>Comprobante recibido — necesita revisión</td></tr>
-        <tr><td>Verde</td><td>Verificada</td></tr>
-        <tr><td>Rojo</td><td>Rechazada o alerta de fraude</td></tr>
+        <tr><td>Ámbar</td><td>Comprobante recibido: necesita revisión</td></tr>
+        <tr><td>Verde</td><td>Verificado</td></tr>
+        <tr><td>Rojo</td><td>Rechazado o alerta de fraude</td></tr>
       </tbody>
     </table>
 
-    <p style="margin-top:1rem;">La línea <strong>OCR</strong> (solo pagos digitales) muestra el monto leído del comprobante. ✓ = coincide con el total · ⚠️ = no coincide — revisa cuidadosamente.</p>
+    <p style="margin-top:1rem;">Un pedido nuevo llega con un brillo terracota para que lo notes. <strong>Ver comprobante</strong> muestra la captura del cliente; tócala para verla en grande (toca en cualquier parte para cerrar). Debajo está lo que el sistema leyó: "coincide ✓", o "no coincide" (revisa la foto con cuidado). Si no pudo leerlo, la tarjeta lo dice: abre la foto y compara el monto tú mismo.</p>
 
     <h3>Cuándo verificar</h3>
-    <p>Verifica cuando estás seguro de que el pago fue recibido:</p>
+    <p>Verifica cuando estés seguro de que el pago llegó:</p>
     <ul style="margin-left:1.5rem;font-size:0.9rem;color:var(--gray-600);line-height:2;">
-      <li><strong>Pagos digitales</strong> — el monto coincide con el total y el screenshot parece real</li>
-      <li><strong>Efectivo</strong> — tienes el dinero en la mano</li>
-      <li><strong>Tarjeta</strong> — el terminal aprobó la transacción</li>
+      <li><strong>Pagos digitales:</strong> el monto coincide y la captura parece real. Toca <strong>Pago correcto, a cocina</strong> y luego <strong>Sí, verificar</strong></li>
+      <li><strong>Efectivo:</strong> tienes el dinero en la mano. Toca <strong>Ya cobré en efectivo</strong></li>
+      <li><strong>Tarjeta:</strong> el datáfono aprobó el pago. Toca <strong>Ya cobré con tarjeta</strong></li>
     </ul>
-    <p style="margin-top:0.75rem;">Haz clic en <strong>✓ Verificar</strong>. La orden pasa a "En cocina" y la pantalla del cliente se actualiza.</p>
+    <p style="margin-top:0.75rem;">El pedido pasa a "En cocina", la cocina lo recibe al instante y la página del cliente cambia a "Pago confirmado".</p>
 
     <h3>Cuándo rechazar</h3>
-    <p>Rechaza si el temporizador expiró sin pago, el comprobante es claramente incorrecto (restaurante equivocado, monto diferente, fecha errónea) o sospechas fraude.</p>
-    <p>Haz clic en <strong>✕ Rechazar</strong>. La orden se elimina de la cola y el cliente puede ver que fue rechazada.</p>
+    <p>Rechaza si el temporizador expiró sin pago, el comprobante es claramente incorrecto (otro restaurante, otro monto, otra fecha) o sospechas fraude.</p>
+    <p>Toca <strong>Rechazar</strong>. El pedido sale de la cola y la página del cliente dice que el pago fue rechazado.</p>
 
     <div class="callout callout-warn">
       <span class="callout-icon">⚠️</span>
-      <span><strong>¿Verificaste por error?</strong> No se puede deshacer desde la interfaz. Puedes rechazarla manualmente y anotar la razón en la observación.</span>
+      <span><strong>Verificar no se puede deshacer.</strong> Por eso los pagos digitales piden una confirmación antes de mandar el pedido a cocina.</span>
     </div>
   </section>
 
@@ -247,19 +261,19 @@
 
   <section class="doc-section" id="kitchen">
     <h2>La pantalla de cocina</h2>
-    <p>Si habilitaste la pantalla de cocina en Configuración, tu equipo puede abrirla en:</p>
+    <p>Si habilitaste la pantalla de cocina en Ajustes, tu equipo la abre desde la pestaña <strong>Cocina</strong> o directamente en:</p>
     <div class="code-wrap"><pre>http://{tu-ip}:3000/dashboard/kitchen</pre></div>
-    <p style="margin-top:0.75rem;">Inician sesión con su propia cuenta (necesitan el rol Cocina). La pantalla tiene fondo oscuro — fácil de leer en una cocina ocupada.</p>
+    <p style="margin-top:0.75rem;">Inician sesión con su propia cuenta (necesitan el rol Cocina). Está pensada para una tablet: fondo oscuro y letra grande, legible desde el otro lado de la cocina.</p>
 
     <h3>Lo que ve la cocina</h3>
     <ul style="margin-left:1.5rem;font-size:0.9rem;color:var(--gray-600);line-height:2;">
-      <li>Una tarjeta por orden verificada, ordenadas de más antigua a más reciente</li>
-      <li>Número de orden, mesa y tiempo de espera</li>
-      <li>Lista completa de platos a preparar</li>
-      <li>Botón <strong>✓ Listo</strong></li>
+      <li>Un ticket por pedido pagado, <strong>del más antiguo al más nuevo</strong>; los nuevos se suman al final</li>
+      <li>Número de pedido, <strong>Mesa N</strong> o <strong>Para llevar</strong>, y el tiempo de espera ("Ahora", "12 min"), que se pone rojo a los 20 minutos</li>
+      <li>Cada plato con su cantidad en grande, y las notas si hay</li>
+      <li>Un botón verde <strong>Listo para servir</strong></li>
     </ul>
 
-    <p style="margin-top:0.75rem;">Cuando la cocina toca "Listo", la tarjeta desaparece de la pantalla de cocina, la orden pasa a "Completado" en el dashboard del dueño y la pantalla del cliente se actualiza. Las órdenes nuevas aparecen automáticamente — sin necesidad de refrescar.</p>
+    <p style="margin-top:0.75rem;">Al tocar "Listo para servir", el ticket sale de la pantalla, el pedido se marca como completado y sale del panel del dueño, y el cliente ve <strong>¡Tu pedido está listo!</strong> Los tickets nuevos aparecen solos: nadie necesita recargar.</p>
   </section>
 
   <hr class="divider" />
@@ -283,7 +297,7 @@
       <li>Revisa la imagen del comprobante</li>
       <li>Compara con la orden anterior que usó el mismo comprobante</li>
       <li><strong>Si es fraude:</strong> haz clic en ✕ Rechazar</li>
-      <li><strong>Si es un error genuino</strong> (p. ej. el cliente re-envió accidentalmente): haz clic en ✓ Verificar — aparece un campo para escribir brevemente por qué apruebas a pesar de la alerta. Escríbelo y confirma. La razón queda guardada con tu nombre.</li>
+      <li><strong>Si es un error genuino</strong> (p. ej. el cliente re-envió accidentalmente): toca <strong>Aprobar de todos modos</strong>: aparece un campo para escribir brevemente por qué apruebas a pesar de la alerta. Escríbelo y toca el botón otra vez. La razón queda guardada con tu nombre.</li>
     </ol>
   </section>
 
@@ -307,7 +321,7 @@
       <tbody>
         <tr><td>Un plato se agotó</td><td>Toca <strong>Activo</strong> en Carta → pasa a "Oculto"</td></tr>
         <tr><td>El cliente pagó en efectivo pero el temporizador expiró</td><td>Rechaza la orden; toma un pedido nuevo si es necesario</td></tr>
-        <tr><td>El OCR leyó un monto incorrecto</td><td>Si confirmaste el pago tú mismo, haz clic en Verificar — el OCR no es obligatorio</td></tr>
+        <tr><td>El OCR leyó un monto incorrecto</td><td>Abre <strong>Ver comprobante</strong> y revisa la foto; si el pago está, toca <strong>Pago correcto, a cocina</strong>. La lectura automática no tiene que coincidir</td></tr>
         <tr><td>El cliente dice que pagó pero no aparece comprobante</td><td>Pídele que tome screenshot de la confirmación y lo suba de nuevo desde la página de pago</td></tr>
         <tr><td>La pantalla de cocina muestra una orden antigua</td><td>Nunca fue marcada como lista — toca ✓ Listo para limpiarla</td></tr>
         <tr><td>El dashboard no se actualiza en tiempo real</td><td>Recarga la página; verifica la conexión WiFi</td></tr>
@@ -320,7 +334,7 @@
 </div>
 
 <footer>
-  <div class="footer-brand"><span class="brand-icon">🍽️</span><span>ElGatoMenu</span></div>
+  <div class="footer-brand"><span class="brand-icon"><svg class="cat" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2744a"/><stop offset=".5" stop-color="#e2552c"/><stop offset="1" stop-color="#b93a1c"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#gt)"/><path d="M12 33c0-6.5 5.4-11.5 12-11.5S36 26.5 36 33c0 4.4-5.4 7-12 7s-12-2.6-12-7Z" fill="#fbf7f1"/><path d="M13.2 27.5 12 12.5l9 8.2M34.8 27.5 36 12.5l-9 8.2" fill="#fbf7f1"/><ellipse cx="19.5" cy="30" rx="1.7" ry="2.3" fill="#221c18"/><ellipse cx="28.5" cy="30" rx="1.7" ry="2.3" fill="#221c18"/><path d="M22.6 33.6h2.8L24 35.2Z" fill="#e2552c"/></svg></span><span>ElGatoMenu</span></div>
   <p>Sistema de pedidos con QR para restaurantes</p>
   <nav>
     <a href="https://github.com/mnavas/elgatomenu">GitHub</a>
