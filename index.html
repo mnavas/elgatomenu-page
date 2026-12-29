@@ -864,6 +864,7 @@ cd elgatomenu
       </ol></div>
     </div>
     <p class="os-note">El asistente te pide la dirección en tu red, el nombre del restaurante y tu correo y contraseña. El resto lo hace solo. Al final te muestra el enlace del dashboard: ahí ajustas el IVA y los cobros, pegas tu carta e imprimes los QR. Más detalle en la <a href='pages/install.html' style='color:inherit'>guía de instalación</a>.</p>
+    <p class="os-note"><b>Después, en Windows:</b> abre la carpeta, haz clic en su barra de direcciones, escribe <code>cmd</code> y pulsa Intro. En la ventana que se abre, escribe <code>elgatomenu start</code> para iniciar (te muestra la dirección que debes abrir), <code>elgatomenu stop</code> para detener o <code>elgatomenu update</code> para actualizar. Si reinicias la computadora, basta con abrir Docker Desktop: el servidor vuelve solo, salvo que lo hayas detenido.</p>
     <script>document.querySelectorAll('.os-cmd button').forEach(b=>b.addEventListener('click',()=>navigator.clipboard.writeText(b.previousElementSibling.textContent).then(()=>{const t=b.textContent;b.textContent=b.dataset.copied;setTimeout(()=>b.textContent=t,1600)})))</script>
 
     <div style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:1rem;">
@@ -875,7 +876,8 @@ cd elgatomenu
           ./elgatomenu restart &nbsp;&nbsp;· reiniciar<br>
           ./elgatomenu backup &nbsp;&nbsp;&nbsp;· hacer backup<br>
           ./elgatomenu update &nbsp;&nbsp;&nbsp;· actualizar<br>
-          ./elgatomenu status &nbsp;&nbsp;&nbsp;· ver estado
+          ./elgatomenu status &nbsp;&nbsp;&nbsp;· ver estado<br>
+          En Windows, sin el «./»: elgatomenu start
         </div>
       </div>
       <div style="flex:1;min-width:220px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:1.25rem;">
