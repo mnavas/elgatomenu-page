@@ -95,6 +95,13 @@
     .nav-brand span:last-child, .footer-brand span:last-child { font-family: 'Fraunces', Georgia, serif; font-weight: 600; }
     nav { background: rgba(251,247,241,.92) !important; }
     .btn-primary { background: linear-gradient(135deg, #f2744a, #e2552c 50%, #b93a1c) !important; color: #fff !important; box-shadow: 0 8px 22px -8px rgb(200 67 31 / .55); }
+      /* Phones: long commands and wide tables scroll inside their own box */
+    .code-wrap, .order-card-demo { max-width:100%; overflow-x:auto; }
+    .code-wrap pre { overflow-x:auto; }
+    @media (max-width: 720px) { .border-table { display:block; overflow-x:auto; } }
+    footer nav { background:none !important; border:0; position:static; backdrop-filter:none; }
+    button.btn { border:0; font-family:inherit; cursor:pointer; }
+    .cmd-code { min-width:0; overflow-wrap:anywhere; }
   </style>
 </head>
 <body>
@@ -161,11 +168,11 @@
     <h2>Lo que ve el cliente</h2>
     <div class="flow-list">
       <div class="flow-item"><span class="fi-icon">1️⃣</span><span class="fi-body"><strong>El cliente escanea el QR en la mesa.</strong> Ve el nombre de tu restaurante arriba, una barra de categorías (toca una para saltar a ella) y cada plato con foto, descripción y precio.</span></div>
-      <div class="flow-item"><span class="fi-icon">2️⃣</span><span class="fi-body"><strong>Arma su pedido.</strong> Toca <strong>+</strong> en cada plato; aparece un selector <strong>− / +</strong> para la cantidad. Abajo, una barra muestra cuántos platos lleva y el total. <strong>Ver mi pedido</strong> abre el resumen.</span></div>
+      <div class="flow-item"><span class="fi-icon">2️⃣</span><span class="fi-body"><strong>Arma su pedido.</strong> Toca <strong>+</strong> en cada plato; aparece un selector <strong>− / +</strong> para la cantidad. Al tocar el plato ve sus opciones (término, extras) y puede dejar una nota para la cocina. Abajo, una barra muestra cuántos platos lleva y el total. <strong>Ver mi pedido</strong> abre el resumen.</span></div>
       <div class="flow-item"><span class="fi-icon">3️⃣</span><span class="fi-body"><strong>Confirma en tres pasos.</strong> <em>Lo que pediste</em> (con IVA y servicio incluidos) · <em>¿Dónde comes?</em> (<strong>En mi mesa</strong> con su número, o <strong>Para llevar</strong>) · <em>¿Cómo pagas?</em>. Luego <strong>Confirmar pedido</strong>. Si escaneó el QR propio de una mesa, el número ya viene puesto.</span></div>
-      <div class="flow-item"><span class="fi-icon">4️⃣</span><span class="fi-body"><strong>Pago digital (DeUna, Sipi, Transferencia).</strong> Ve su número de pedido, una cuenta regresiva de 15 minutos (se pone ámbar en los últimos 2), tu QR o datos de cuenta con botones <strong>Copiar</strong> (dicen "Copiado" solo si de verdad copió) y tres pasos: pagar en su app y subir la captura.</span></div>
+      <div class="flow-item"><span class="fi-icon">4️⃣</span><span class="fi-body"><strong>Pago digital (DeUna, Sipi, Transferencia).</strong> Ve su número de pedido, una cuenta regresiva de 15 minutos (se pone ámbar en los últimos 2), tu QR o datos de cuenta con botones <strong>Copiar</strong> (dicen "Copiado" solo si de verdad copió) y tres pasos: pagar en su app y subir la captura. Si se acaba el tiempo y ya había pagado, todavía puede enviar el comprobante. Con <strong>Pago al final</strong> no hay cuenta regresiva: el pedido va enseguida a la cocina.</span></div>
       <div class="flow-item"><span class="fi-icon">5️⃣</span><span class="fi-body"><strong>Efectivo o tarjeta.</strong> No sube nada: ve un número de pedido grande para mostrar en la caja. El pedido aparece en tu panel de inmediato.</span></div>
-      <div class="flow-item"><span class="fi-icon">6️⃣</span><span class="fi-body"><strong>Seguimiento en vivo.</strong> Su página se actualiza sola. Pago digital: Pedido recibido → Comprobante enviado → Verificando pago → En preparación → ¡Listo! · Efectivo o tarjeta: Pedido recibido → Paga en la caja → En preparación → ¡Listo! Cuando la cocina termina, ve <strong>¡Tu pedido está listo!</strong></span></div>
+      <div class="flow-item"><span class="fi-icon">6️⃣</span><span class="fi-body"><strong>Seguimiento en vivo.</strong> Su página se actualiza sola. Pago digital: Pedido recibido → Comprobante enviado → Verificando pago → En preparación → ¡Listo! · Efectivo o tarjeta: Pedido recibido → Paga en la caja → En preparación → ¡Listo! Cuando la cocina termina, ve <strong>¡Tu pedido está listo!</strong> Si rechazas un pedido y escribes el motivo, también lo ve.</span></div>
     </div>
   </section>
 
@@ -182,19 +189,20 @@
       <tbody>
         <tr><td><strong>Pedidos</strong></td><td>Cobrar, verificar y seguir pedidos</td><td>Rol Pagos</td></tr>
         <tr><td><strong>Cocina</strong></td><td>La pantalla de cocina</td><td>Rol Cocina, si está habilitada en Ajustes</td></tr>
+        <tr><td><strong>Ventas</strong></td><td>Las ventas del día y el cuadre</td><td>Rol Pagos</td></tr>
         <tr><td><strong>Carta</strong></td><td>Editor de la carta</td><td>Rol Menú</td></tr>
         <tr><td><strong>Código QR</strong></td><td>El QR para imprimir, general o por mesa</td><td>Admin</td></tr>
         <tr><td><strong>Equipo</strong></td><td>Cuentas del personal y qué ve cada uno</td><td>Admin</td></tr>
         <tr><td><strong>Ajustes</strong></td><td>Datos del local, métodos de pago, impuestos, cocina</td><td>Admin</td></tr>
       </tbody>
     </table>
-    <p style="margin-top:0.75rem;">Bajo el título <strong>Pedidos</strong>, <strong>En vivo</strong> indica que la página se actualiza sola. A la derecha, una etiqueta muestra el modo de pago (<strong>Pago anticipado</strong> o <strong>Pago al final</strong>); se cambia en Ajustes.</p>
+    <p style="margin-top:0.75rem;">Bajo el título <strong>Pedidos</strong>, <strong>En vivo</strong> indica que la página se actualiza sola; si se corta la conexión, lo dice y vuelve a intentar. Toca la pantalla una vez al empezar para que suene la campana de los pedidos nuevos. A la derecha, una etiqueta muestra el modo de pago (<strong>Pago anticipado</strong> o <strong>Pago al final</strong>); se cambia en Ajustes.</p>
 
     <h3>Estadísticas</h3>
     <table class="border-table">
       <thead><tr><th>Tarjeta</th><th>Qué muestra</th></tr></thead>
       <tbody>
-        <tr><td><strong>Cobrado hoy</strong></td><td>Lo cobrado hoy, incluidos los pedidos que la cocina ya sirvió</td></tr>
+        <tr><td><strong>Cobrado hoy</strong></td><td>Lo cobrado hoy, según la hora en que se pagó</td></tr>
         <tr><td><strong>Por verificar</strong></td><td>Comprobantes esperando tu aprobación (se pone ámbar)</td></tr>
         <tr><td><strong>Alertas</strong></td><td>Comprobantes que parecen repetidos (se pone rojo)</td></tr>
       </tbody>
@@ -202,7 +210,7 @@
 
     <h3>Colas de pedidos</h3>
     <p><strong>En modo pago anticipado:</strong> "Por cobrar o verificar" y "En cocina". Primero aparece lo que puedes resolver ya (un comprobante que revisar, o efectivo o tarjeta que cobrar); después, lo que espera que el cliente pague.</p>
-    <p><strong>En modo pago al final:</strong> "Pedidos activos": la cocina ya empezó y cobras cuando el cliente termina.</p>
+    <p><strong>En modo pago al final:</strong> "Cuentas abiertas" muestra cada mesa con lo que debe y si falta algo en cocina. Toca una mesa para ver sus pedidos, o <strong>Cobrar mesa</strong> para cobrarlos todos juntos.</p>
   </section>
 
   <hr class="divider" />
@@ -238,23 +246,15 @@
 
     <p style="margin-top:1rem;">Un pedido nuevo llega con un brillo terracota para que lo notes. <strong>Ver comprobante</strong> muestra la captura del cliente; tócala para verla en grande (toca en cualquier parte para cerrar). Debajo está lo que el sistema leyó: "coincide ✓", o "no coincide" (revisa la foto con cuidado). Si no pudo leerlo, la tarjeta lo dice: abre la foto y compara el monto tú mismo.</p>
 
-    <h3>Cuándo verificar</h3>
-    <p>Verifica cuando estés seguro de que el pago llegó:</p>
-    <ul style="margin-left:1.5rem;font-size:0.9rem;color:var(--gray-600);line-height:2;">
-      <li><strong>Pagos digitales:</strong> el monto coincide y la captura parece real. Toca <strong>Pago correcto, a cocina</strong> y luego <strong>Sí, verificar</strong></li>
-      <li><strong>Efectivo:</strong> tienes el dinero en la mano. Toca <strong>Ya cobré en efectivo</strong></li>
-      <li><strong>Tarjeta:</strong> el datáfono aprobó el pago. Toca <strong>Ya cobré con tarjeta</strong></li>
-    </ul>
-    <p style="margin-top:0.75rem;">El pedido pasa a "En cocina", la cocina lo recibe al instante y la página del cliente cambia a "Pago confirmado".</p>
+    <h3>Cobrar en caja</h3>
+    <p>Toca <strong>Cobrar</strong> en el pedido (o <strong>Cobrar mesa</strong>). Elige cómo pagó de verdad, aunque hubiera elegido otra cosa. En efectivo, toca el billete que te dio y ves el <strong>vuelto</strong>. Termina con <strong>Ya cobré en efectivo</strong>, <strong>Ya cobré con tarjeta</strong> o <strong>Ya lo vi en mi banco</strong>.</p>
 
-    <h3>Cuándo rechazar</h3>
-    <p>Rechaza si el temporizador expiró sin pago, el comprobante es claramente incorrecto (otro restaurante, otro monto, otra fecha) o sospechas fraude.</p>
-    <p>Toca <strong>Rechazar</strong>. El pedido sale de la cola y la página del cliente dice que el pago fue rechazado.</p>
+    <h3>Revisar un comprobante</h3>
+    <p><strong>Mira tu banco, no solo la foto.</strong> Los comprobantes falsos parecen reales. Si el dinero está y el monto es correcto, toca <strong>Pago correcto, a cocina</strong>. Si el cliente pagó pero no puede enviar la foto, usa <strong>Ya vi el pago</strong>, solo cuando lo veas en la app de tu banco.</p>
 
-    <div class="callout callout-warn">
-      <span class="callout-icon">⚠️</span>
-      <span><strong>Verificar no se puede deshacer.</strong> Por eso los pagos digitales piden una confirmación antes de mandar el pedido a cocina.</span>
-    </div>
+    <h3>Rechazar o anular</h3>
+    <p><strong>Rechazar</strong>: no llegó el pago, el comprobante es de otro monto, fecha o local, o sospechas fraude. El motivo es opcional y <strong>el cliente lo lee</strong>.</p>
+    <p><strong>Anular un pedido ya cobrado</strong>: en <strong>Ventas</strong>, busca el pedido en "Pedidos cobrados" y toca <strong>Anular</strong>. El motivo es obligatorio. Deja de sumar en las ventas y queda en la lista de anulados. Devolver el dinero corre por tu cuenta.</p>
   </section>
 
   <hr class="divider" />
@@ -267,20 +267,21 @@
 
     <h3>Lo que ve la cocina</h3>
     <ul style="margin-left:1.5rem;font-size:0.9rem;color:var(--gray-600);line-height:2;">
-      <li>Un ticket por pedido pagado, <strong>del más antiguo al más nuevo</strong>; los nuevos se suman al final</li>
+      <li>Un ticket por pedido (solo los pagados con pago anticipado; todos con pago al final), <strong>del más antiguo al más nuevo</strong>; los nuevos se suman al final</li>
       <li>Número de pedido, <strong>Mesa N</strong> o <strong>Para llevar</strong>, y el tiempo de espera ("Ahora", "12 min"), que se pone rojo a los 20 minutos</li>
-      <li>Cada plato con su cantidad en grande, y las notas si hay</li>
+      <li>Cada plato con su cantidad en grande, sus opciones y la nota del cliente resaltada</li>
       <li>Un botón verde <strong>Listo para servir</strong></li>
     </ul>
 
-    <p style="margin-top:0.75rem;">Al tocar "Listo para servir", el ticket sale de la pantalla, el pedido se marca como completado y sale del panel del dueño, y el cliente ve <strong>¡Tu pedido está listo!</strong> Los tickets nuevos aparecen solos: nadie necesita recargar.</p>
+    <p style="margin-top:0.75rem;">Al tocar "Listo para servir", el ticket sale de la pantalla, y el cliente ve <strong>¡Tu pedido está listo!</strong> Si fue un error, toca <strong>Deshacer</strong>. Los tickets nuevos aparecen solos, con una campana.</p>
+    <p>¿Sin pantalla en la cocina? Imprime el pedido con el ícono de la impresora de su tarjeta; cabe en una impresora de tickets de 80 mm.</p>
   </section>
 
   <hr class="divider" />
 
   <section class="doc-section" id="fraud">
     <h2>Detección de fraude</h2>
-    <p>ElGatoMenu revisa automáticamente cada comprobante subido en busca de dos tipos de fraude:</p>
+    <p>ElGatoMenu revisa automáticamente cada comprobante subido en busca de dos trampas. <strong>No sabe si el dinero llegó</strong>: un comprobante falso bien hecho pasa las dos pruebas. Para eso está el <a href="#close">cuadre del día</a>.</p>
 
     <h3>1. Mismo comprobante subido dos veces</h3>
     <p>El sistema calcula una huella digital de cada imagen. Si se sube el mismo archivo en una segunda orden, esa orden queda marcada como alerta.</p>
@@ -296,7 +297,7 @@
       <li>Haz clic en "Ver orden" para ir directo a la tarjeta</li>
       <li>Revisa la imagen del comprobante</li>
       <li>Compara con la orden anterior que usó el mismo comprobante</li>
-      <li><strong>Si es fraude:</strong> haz clic en ✕ Rechazar</li>
+      <li><strong>Si es fraude:</strong> toca <strong>Rechazar</strong></li>
       <li><strong>Si es un error genuino</strong> (p. ej. el cliente re-envió accidentalmente): toca <strong>Aprobar de todos modos</strong>: aparece un campo para escribir brevemente por qué apruebas a pesar de la alerta. Escríbelo y toca el botón otra vez. La razón queda guardada con tu nombre.</li>
     </ol>
   </section>
@@ -306,10 +307,11 @@
   <section class="doc-section" id="close">
     <h2>Tareas de cierre</h2>
     <div class="flow-list">
-      <div class="flow-item"><span class="fi-icon">1️⃣</span><span class="fi-body"><strong>Revisa la barra de estadísticas</strong> — "Cobrado hoy" muestra el total de órdenes verificadas del día.</span></div>
-      <div class="flow-item"><span class="fi-icon">2️⃣</span><span class="fi-body"><strong>Haz backup de la base de datos:</strong><br><code style="font-size:0.8rem;">./elgatomenu backup</code><br>Guarda un archivo en la carpeta <code>backups/</code>. Hazlo cada día antes de cerrar.</span></div>
-      <div class="flow-item"><span class="fi-icon">3️⃣</span><span class="fi-body"><strong>Oculta los platos agotados</strong> si no quieres que aparezcan al día siguiente, o déjalos hasta que se reabastezcan.</span></div>
+      <div class="flow-item"><span class="fi-icon">1️⃣</span><span class="fi-body"><strong>Compara los pagos digitales con tu banco.</strong> Abre <strong>Ventas</strong> y, al lado, la app de tu banco. Marca cada pago que veas. La página dice cuántos faltan y cuánto suman: lo que quede sin marcar no llegó.</span></div>
+      <div class="flow-item"><span class="fi-icon">2️⃣</span><span class="fi-body"><strong>Cuenta el efectivo</strong>, sin la base con la que empezaste, y escríbelo. Ves enseguida si cuadra, falta o sobra. Guarda el cierre.</span></div>
+      <div class="flow-item"><span class="fi-icon">3️⃣</span><span class="fi-body"><strong>Haz el backup:</strong><br><code style="font-size:0.8rem;">./elgatomenu backup</code><br>O <a href="admin.html#backup">déjalo programado cada noche</a>.</span></div>
     </div>
+    <p style="margin-top:0.75rem;"><strong>Para tu contador:</strong> <strong>Descargar</strong> da un archivo que abre en Excel con cada pedido, su IVA y cómo se pagó. No es un documento tributario.</p>
   </section>
 
   <hr class="divider" />
@@ -320,13 +322,13 @@
       <thead><tr><th>Situación</th><th>Qué hacer</th></tr></thead>
       <tbody>
         <tr><td>Un plato se agotó</td><td>Toca <strong>Activo</strong> en Carta → pasa a "Oculto"</td></tr>
-        <tr><td>El cliente pagó en efectivo pero el temporizador expiró</td><td>Rechaza la orden; toma un pedido nuevo si es necesario</td></tr>
+        <tr><td>El cliente pagó, pero se acabó el tiempo</td><td>Su página todavía le deja enviar el comprobante, y el pedido vuelve a "Por verificar"</td></tr>
         <tr><td>El OCR leyó un monto incorrecto</td><td>Abre <strong>Ver comprobante</strong> y revisa la foto; si el pago está, toca <strong>Pago correcto, a cocina</strong>. La lectura automática no tiene que coincidir</td></tr>
-        <tr><td>El cliente dice que pagó pero no aparece comprobante</td><td>Pídele que tome screenshot de la confirmación y lo suba de nuevo desde la página de pago</td></tr>
-        <tr><td>La pantalla de cocina muestra una orden antigua</td><td>Nunca fue marcada como lista — toca ✓ Listo para limpiarla</td></tr>
+        <tr><td>El cliente dice que pagó pero no aparece comprobante</td><td>Mira tu banco. Si el dinero está, toca <strong>Ya vi el pago</strong></td></tr>
+        <tr><td>La pantalla de cocina muestra una orden antigua</td><td>Nunca fue marcada como lista — toca <strong>Listo para servir</strong></td></tr>
         <tr><td>El dashboard no se actualiza en tiempo real</td><td>Recarga la página; verifica la conexión WiFi</td></tr>
         <tr><td>La app no carga en el celular del cliente</td><td>Confirma que está en el mismo WiFi que la computadora del servidor</td></tr>
-        <tr><td>Verificaste una orden por error</td><td>No se puede deshacer en la interfaz — recházala manualmente y anota la razón</td></tr>
+        <tr><td>Cobraste un pedido por error</td><td><strong>Ventas</strong> → el pedido → <strong>Anular</strong>, y escribe por qué</td></tr>
       </tbody>
     </table>
   </section>

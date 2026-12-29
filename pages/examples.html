@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ejemplos de carta — ElGatoMenu</title>
-  <meta name="description" content="Descarga scripts Python listos para cargar cartas de ejemplo en ElGatoMenu: chifa, marisquería y restaurante andino ecuatoriano." />
+  <meta name="description" content="Cartas de ejemplo para copiar y pegar en ElGatoMenu: chifa, marisquería y restaurante andino ecuatoriano." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -96,6 +96,9 @@
     .nav-brand span:last-child, .footer-brand span:last-child { font-family: 'Fraunces', Georgia, serif; font-weight: 600; }
     nav { background: rgba(251,247,241,.92) !important; }
     .btn-primary { background: linear-gradient(135deg, #f2744a, #e2552c 50%, #b93a1c) !important; color: #fff !important; box-shadow: 0 8px 22px -8px rgb(200 67 31 / .55); }
+    footer nav { background:none !important; border:0; position:static; backdrop-filter:none; }
+    button.btn { border:0; font-family:inherit; cursor:pointer; }
+    .cmd-code { min-width:0; overflow-wrap:anywhere; }
   </style>
 </head>
 <body>
@@ -128,11 +131,11 @@
 </nav>
 
 <div class="page-header">
-  <div class="badge">🐍 Scripts Python</div>
+  <div class="badge">📝 Para copiar y pegar</div>
   <h1>Cartas de ejemplo listas para usar</h1>
-  <p>Scripts Python que cargan una carta completa en segundos. Perfectos para probar ElGatoMenu o como punto de partida para tu restaurante.</p>
+  <p>Copia una, pégala en ElGatoMenu y tienes una carta completa para probar o para empezar la tuya.</p>
   <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-    <a href="../articles/como-cargar-ejemplo.html" class="btn btn-outline">📖 Cómo cargar un ejemplo →</a>
+    <a href="../articles/como-cargar-ejemplo.html" class="btn btn-outline">📖 Cómo pegar tu carta →</a>
   </div>
 </div>
 
@@ -148,13 +151,13 @@
         <h3>Chifa El Dragón de Oro</h3>
         <p>Carta completa de chifa con wantanes, chaulafanes, tallarines saltados y platos fuertes típicos de los chifas ecuatorianos.</p>
         <ul>
-          <li>5 categorías, 24 platos</li>
+          <li>5 categorías, 23 platos</li>
           <li>Sopas, arroces, platos fuertes, acompañantes y bebidas</li>
           <li>Precios realistas para Ecuador</li>
         </ul>
         <div class="example-actions">
-          <a href="../examples/load_chifa.py" download class="btn btn-primary">⬇ Descargar script</a>
-          <a href="../articles/como-cargar-ejemplo.html" class="btn btn-outline">Instrucciones</a>
+          <button type="button" class="btn btn-primary" data-carta="../examples/chifa.txt">Copiar carta</button>
+          <a href="../examples/chifa.txt" target="_blank" class="btn btn-outline">Ver el texto</a>
         </div>
       </div>
     </div>
@@ -172,8 +175,8 @@
           <li>Incluye cerveza y jugos tropicales</li>
         </ul>
         <div class="example-actions">
-          <a href="../examples/load_marisqueria.py" download class="btn btn-primary">⬇ Descargar script</a>
-          <a href="../articles/como-cargar-ejemplo.html" class="btn btn-outline">Instrucciones</a>
+          <button type="button" class="btn btn-primary" data-carta="../examples/marisqueria.txt">Copiar carta</button>
+          <a href="../examples/marisqueria.txt" target="_blank" class="btn btn-outline">Ver el texto</a>
         </div>
       </div>
     </div>
@@ -186,67 +189,33 @@
         <h3>Picantería La Sierra Encantada</h3>
         <p>Carta de picantería serrana con locros, fritada, cuy asado, llapingachos, postres andinos y bebidas tradicionales.</p>
         <ul>
-          <li>5 categorías, 26 platos</li>
+          <li>5 categorías, 28 platos</li>
           <li>Caldos, platos fuertes, entradas, postres y bebidas</li>
           <li>Chicha de jora, colada morada, helado de paila</li>
         </ul>
         <div class="example-actions">
-          <a href="../examples/load_andes.py" download class="btn btn-primary">⬇ Descargar script</a>
-          <a href="../articles/como-cargar-ejemplo.html" class="btn btn-outline">Instrucciones</a>
+          <button type="button" class="btn btn-primary" data-carta="../examples/andes.txt">Copiar carta</button>
+          <a href="../examples/andes.txt" target="_blank" class="btn btn-outline">Ver el texto</a>
         </div>
       </div>
     </div>
 
   </div>
 
-  <!-- HOW TO RUN STRIP -->
   <div class="how-strip">
-    <h2>¿Cómo ejecutar un script?</h2>
-    <p class="sub">Solo necesitas Python 3 y ElGatoMenu funcionando en tu red.</p>
+    <h2>¿Cómo se usa?</h2>
+    <p class="sub">Necesitas ElGatoMenu 0.4.0 o más reciente. No hay que instalar nada más.</p>
     <div class="how-steps">
-      <div class="how-step">
-        <div class="how-num">1</div>
-        <div>
-          <h3>Descarga el script</h3>
-          <p>Haz clic en "Descargar script" y guárdalo en cualquier carpeta de tu computadora.</p>
-        </div>
-      </div>
-      <div class="how-step">
-        <div class="how-num">2</div>
-        <div>
-          <h3>Abre la terminal</h3>
-          <p>En la carpeta donde guardaste el script, abre la Símbolo del sistema (Windows) o Terminal (Mac/Linux).</p>
-        </div>
-      </div>
-      <div class="how-step">
-        <div class="how-num">3</div>
-        <div>
-          <h3>Ejecuta el script</h3>
-          <p>Especifica la URL de tu ElGatoMenu y corre el script. Te pedirá correo y contraseña de admin.</p>
-        </div>
-      </div>
-      <div class="how-step">
-        <div class="how-num">4</div>
-        <div>
-          <h3>¡Listo!</h3>
-          <p>La carta aparece en ElGatoMenu al instante. Edita los platos, precios y fotos desde el dashboard.</p>
-        </div>
-      </div>
-    </div>
-    <div class="code-wrap" style="margin-top:2rem;">
-      <pre><span class="cm"># Reemplaza con la IP y puerto de tu ElGatoMenu</span>
-<span class="kw">ELGATOMENU_HOST</span>=http://192.168.1.50:3000 python load_chifa.py
-
-<span class="cm"># O si corres en localhost:</span>
-python load_chifa.py</pre>
+      <div class="how-step"><div class="how-num">1</div><div><h3>Copia la carta</h3><p>Toca "Copiar carta" en la que más se parezca a tu local.</p></div></div>
+      <div class="how-step"><div class="how-num">2</div><div><h3>Abre Carta → Pegar carta</h3><p>En el panel de ElGatoMenu, pega el texto. Al lado ves cómo queda.</p></div></div>
+      <div class="how-step"><div class="how-num">3</div><div><h3>Guárdala y edítala</h3><p>Cambia precios, agrega fotos y opciones, u oculta lo que no vendes.</p></div></div>
     </div>
   </div>
 
-  <!-- ARTICLE LINK -->
   <div class="article-link">
     <div>
-      <h3>📖 Guía completa: Cómo cargar un ejemplo paso a paso</h3>
-      <p>Instrucciones detalladas para todos los sistemas operativos, solución de errores comunes y cómo adaptar el script a tu propia carta.</p>
+      <h3>📖 Cómo pegar tu propia carta</h3>
+      <p>El formato, con ejemplos, y qué hacer si una línea no se reconoce.</p>
     </div>
     <a href="../articles/como-cargar-ejemplo.html" class="btn btn-primary">Leer el artículo →</a>
   </div>
@@ -272,6 +241,18 @@ function toggleNav() {
   document.getElementById('nav-toggle').classList.toggle('open');
   document.getElementById('nav-mobile').classList.toggle('open');
 }
+
+document.querySelectorAll('[data-carta]').forEach(function (b) {
+  b.addEventListener('click', async function () {
+    try {
+      var r = await fetch(b.dataset.carta);
+      if (!r.ok) throw 0;
+      await navigator.clipboard.writeText(await r.text());
+      b.textContent = '✓ Copiada';
+      setTimeout(function () { b.textContent = 'Copiar carta'; }, 2500);
+    } catch (e) { window.open(b.dataset.carta, '_blank'); }   // no clipboard: show the text to copy by hand
+  });
+});
 </script>
 </body>
 </html>

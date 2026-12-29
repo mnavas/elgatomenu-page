@@ -91,6 +91,13 @@
     .nav-brand span:last-child, .footer-brand span:last-child { font-family: 'Fraunces', Georgia, serif; font-weight: 600; }
     nav { background: rgba(251,247,241,.92) !important; }
     .btn-primary { background: linear-gradient(135deg, #f2744a, #e2552c 50%, #b93a1c) !important; color: #fff !important; box-shadow: 0 8px 22px -8px rgb(200 67 31 / .55); }
+      /* Phones: long commands and wide tables scroll inside their own box */
+    .code-wrap, .order-card-demo { max-width:100%; overflow-x:auto; }
+    .code-wrap pre { overflow-x:auto; }
+    @media (max-width: 720px) { .border-table { display:block; overflow-x:auto; } }
+    footer nav { background:none !important; border:0; position:static; backdrop-filter:none; }
+    button.btn { border:0; font-family:inherit; cursor:pointer; }
+    .cmd-code { min-width:0; overflow-wrap:anywhere; }
   </style>
 </head>
 <body>
@@ -149,7 +156,8 @@
         <tr><td>Agregar una categoría</td><td>Haz clic en <strong>+ Categoría</strong>, escribe el nombre, presiona Enter</td></tr>
         <tr><td>Renombrar una categoría</td><td>Haz clic en ✏️ junto a su nombre</td></tr>
         <tr><td>Eliminar una categoría</td><td>Haz clic en 🗑️ — los platos de esa categoría se mueven a "Sin categoría", no se eliminan</td></tr>
-        <tr><td>Reordenar</td><td>Arrastra (si está habilitado) o edita <code>sort_order</code> en Supabase Studio</td></tr>
+        <tr><td>Reordenar</td><td>Usa las flechas <strong>˄ ˅</strong> junto a su nombre</td></tr>
+        <tr><td>Cargar muchos platos de una vez</td><td><strong>Pegar carta</strong>: pega tu carta como texto (<a href="install.html#menu">cómo</a>)</td></tr>
       </tbody>
     </table>
   </section>
@@ -167,7 +175,18 @@
         <tr><td>Agregar foto</td><td>Edita el plato (✏️) → haz clic en <strong>📷 Subir imagen</strong></td></tr>
         <tr><td>Cambiar foto</td><td>Igual — subir una nueva imagen reemplaza la anterior</td></tr>
         <tr><td>Quitar foto</td><td>Edita el plato → haz clic en <strong>Quitar imagen</strong></td></tr>
+        <tr><td>Reordenar</td><td>Usa las flechas <strong>˄ ˅</strong> en la fila del plato</td></tr>
         <tr><td>Eliminar un plato permanentemente</td><td>Haz clic en 🗑️ en la fila del plato</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Opciones de un plato</h3>
+    <p>Edita el plato (✏️) y agrega grupos de opciones. El cliente no puede agregarlo hasta elegir las obligatorias, el precio de cada extra se suma y la cocina ve todo bajo el nombre del plato.</p>
+    <table class="border-table">
+      <thead><tr><th>Grupo</th><th>Obligatorio elegir</th><th>Puede elegir varias</th><th>Opciones</th></tr></thead>
+      <tbody>
+        <tr><td>Término</td><td>Sí</td><td>No</td><td>Medio, Bien cocido</td></tr>
+        <tr><td>Extras</td><td>No</td><td>Sí</td><td>Huevo (+$0.75), Aguacate (+$1.00)</td></tr>
       </tbody>
     </table>
 

@@ -106,6 +106,13 @@
     .nav-brand span:last-child, .footer-brand span:last-child { font-family: 'Fraunces', Georgia, serif; font-weight: 600; }
     nav { background: rgba(251,247,241,.92) !important; }
     .btn-primary { background: linear-gradient(135deg, #f2744a, #e2552c 50%, #b93a1c) !important; color: #fff !important; box-shadow: 0 8px 22px -8px rgb(200 67 31 / .55); }
+      /* Phones: long commands and wide tables scroll inside their own box */
+    .code-wrap, .order-card-demo { max-width:100%; overflow-x:auto; }
+    .code-wrap pre { overflow-x:auto; }
+    @media (max-width: 720px) { .border-table { display:block; overflow-x:auto; } }
+    footer nav { background:none !important; border:0; position:static; backdrop-filter:none; }
+    button.btn { border:0; font-family:inherit; cursor:pointer; }
+    .cmd-code { min-width:0; overflow-wrap:anywhere; }
   </style>
 </head>
 <body>
@@ -308,9 +315,10 @@ cd elgatomenu</pre></div>
       <div class="step-card">
         <div class="step-num">2</div>
         <div class="step-body">
-          <h3>Responde las dos preguntas</h3>
+          <h3>Responde las tres preguntas</h3>
           <p><strong>Pregunta 1 — URL de la aplicación:</strong> El asistente muestra una lista numerada de las IPs de tu computadora. Elige la que corresponde a tu red WiFi del restaurante. Si no estás seguro, elige la primera opción.</p>
-          <p style="margin-top:0.5rem;"><strong>Pregunta 2 — Correo y contraseña del administrador:</strong> Usa un correo real que recuerdes. La contraseña se pide dos veces (los caracteres están ocultos) para confirmar.</p>
+          <p style="margin-top:0.5rem;"><strong>Pregunta 2 — Nombre del restaurante:</strong> lo ven tus clientes arriba de la carta. Puedes cambiarlo después.</p>
+          <p style="margin-top:0.5rem;"><strong>Pregunta 3 — Correo y contraseña del administrador:</strong> Usa un correo real que recuerdes. La contraseña se pide dos veces (los caracteres están ocultos) para confirmar.</p>
         </div>
       </div>
       <div class="step-card">
@@ -380,7 +388,9 @@ cd elgatomenu</pre></div>
       <div class="step-card">
         <div class="step-num">1</div>
         <div class="step-body">
-          <h3>Crea las categorías primero</h3>
+          <h3>Lo más rápido: pégala</h3>
+          <p>Si ya la tienes en Word o WhatsApp, toca <strong>Pegar carta</strong> y pégala: una línea por plato con el precio al final. Las líneas sin precio son las categorías. Ves cómo queda antes de guardar. ¿Quieres probar? Usa una <a href="examples.html">carta de ejemplo</a>.</p>
+          <h3 style="margin-top:1rem;">O crea las categorías primero</h3>
           <p>Haz clic en <strong>+ Categoría</strong>, escribe el nombre (p. ej. "Entradas") y presiona Enter. Agrega una por cada sección de tu carta:</p>
           <p>Entradas · Sopas · Platos fuertes · Mariscos · Postres · Bebidas</p>
         </div>
@@ -429,7 +439,7 @@ cd elgatomenu</pre></div>
         <div class="step-num">3</div>
         <div class="step-body">
           <h3>Imprime y prueba</h3>
-          <p>Toca <strong>Imprimir</strong>. Antes de abrir, haz una prueba completa: escanea el QR con tu celular, haz un pedido de prueba y mira cómo aparece solo en el panel (y en la cocina, al confirmar el pago). En el celular deberías ver "¡Tu pedido está listo!" cuando la cocina lo marque.</p>
+          <p>Toca <strong>Imprimir</strong>. Para un código por mesa usa <strong>Todas las mesas de una vez</strong>: escribe cuántas tienes e imprime todos juntos. Antes de abrir, haz una prueba completa: escanea el QR con tu celular, haz un pedido de prueba y mira cómo aparece solo en el panel (y en la cocina, al confirmar el pago). En el celular deberías ver "¡Tu pedido está listo!" cuando la cocina lo marque.</p>
         </div>
       </div>
     </div>

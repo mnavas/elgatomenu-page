@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ElGatoMenu — Carta digital y pedidos para tu restaurante</title>
-  <meta name="description" content="Sistema de pedidos con QR para restaurantes. Carta digital, verificación de pagos con OCR, pantalla de cocina y gestión de personal — completamente autoalojado con Docker." />
+  <meta name="description" content="Pedidos con QR para restaurantes. Cuentas por mesa, cuadre del día contra tu banco, pantalla de cocina y gestión de personal — completamente autoalojado con Docker." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -558,23 +558,23 @@
 <section class="hero">
   <div class="hero-glow g1"></div><div class="hero-glow g2"></div>
   <div class="hero-badge">Open source · Autoalojado · Hecho en Ecuador</div>
-  <h1>Pedidos con QR para tu restaurante,<br/><span class="highlight">en tu propio servidor</span></h1>
-  <p>Los clientes escanean, piden y pagan desde su celular. Tú ves cada pedido al instante con la foto del comprobante, confirmas el pago y la cocina lo recibe solo. Sin suscripciones, sin internet obligatorio, sin intermediarios.</p>
+  <h1>Pedidos con QR, y al cierre<br/><span class="highlight">sabes qué pagos llegaron de verdad</span></h1>
+  <p>Tus clientes escanean y piden desde la mesa. La cocina lo ve al instante. Cobras la mesa completa en un toque, y al terminar el día comparas cada DeUna y transferencia con tu banco. Funciona en tu propia computadora, sin mensualidad ni comisiones.</p>
   <div class="hero-actions">
-    <a href="pages/install.html" class="btn btn-primary">⬇ Instalar en minutos</a>
+    <a href="pages/install.html" class="btn btn-primary">⬇ Instalar</a>
     <a href="https://github.com/mnavas/elgatomenu" class="btn btn-outline" target="_blank">Ver en GitHub →</a>
   </div>
   <div class="hero-meta">
     <span>⚡ Un solo comando de instalación</span>
     <span>🔒 Datos en tu red local</span>
-    <span>📱 Sin app — solo el navegador</span>
+    <span>📱 El cliente no instala nada</span>
     <span>🌍 IVA y moneda configurables</span>
     <span>📄 MIT License</span>
   </div>
   <div class="hero-phones">
-    <img src="assets/screens/order.png" alt="Resumen del pedido en tres pasos" class="ph ph-l" loading="lazy" />
+    <img src="assets/screens/options.png" alt="El cliente elige el término, los extras y deja una nota" class="ph ph-l" loading="lazy" />
     <img src="assets/screens/menu.png" alt="Carta digital en el celular" class="ph ph-c" />
-    <img src="assets/screens/ready.png" alt="El cliente ve que su pedido está listo" class="ph ph-r" loading="lazy" />
+    <img src="assets/screens/at-end.png" alt="El pedido ya está en la cocina y se paga al final" class="ph ph-r" loading="lazy" />
   </div>
 </section>
 
@@ -602,7 +602,7 @@
     <div class="flow-step">
       <span class="flow-icon">✅</span>
       <span class="flow-label">Verificas el pago</span>
-      <span class="flow-sub">con OCR automático</span>
+      <span class="flow-sub">mirando tu banco</span>
     </div>
     <span class="flow-arrow">→</span>
     <div class="flow-step">
@@ -624,10 +624,14 @@
   <div class="section-inner">
     <div class="section-label">En pantalla</div>
     <h2 class="section-title">Así se ve en tu restaurante</h2>
-    <p class="section-sub">El panel del dueño, la pantalla de cocina y el código QR de cada mesa. Todo se actualiza solo, sin recargar.</p>
+    <p class="section-sub">Las mesas abiertas, el cuadre del día, la cocina y los códigos QR. Los pedidos llegan solos, sin recargar.</p>
     <figure class="shot-wide">
-      <img src="assets/screens/orders.png" alt="Panel de pedidos con estadísticas y tarjetas de pedido" loading="lazy" />
-      <figcaption><strong>Pedidos.</strong> Lo que puedes cobrar o verificar va primero. Cada tarjeta trae los platos, el total y la foto del comprobante.</figcaption>
+      <img src="assets/screens/orders.png" alt="Panel con las cuentas abiertas de cada mesa y los pedidos activos" loading="lazy" />
+      <figcaption><strong>Cuentas abiertas.</strong> Cuánto debe cada mesa y si falta algo en cocina. "Cobrar mesa" cobra todos sus pedidos juntos y calcula el vuelto.</figcaption>
+    </figure>
+    <figure class="shot-wide">
+      <img src="assets/screens/sales.png" alt="Ventas del día y cuadre de pagos digitales contra el banco" loading="lazy" />
+      <figcaption><strong>Ventas y cuadre del día.</strong> Marca cada pago que ves en tu banco. Lo que quede sin marcar, no llegó.</figcaption>
     </figure>
     <div class="shot-pair">
       <figure>
@@ -635,8 +639,8 @@
         <figcaption><strong>Cocina.</strong> Letra grande, del más antiguo al más nuevo, y el tiempo de espera se pone rojo a los 20 minutos.</figcaption>
       </figure>
       <figure>
-        <img src="assets/screens/qr.png" alt="Código QR de la mesa 7 listo para imprimir" loading="lazy" />
-        <figcaption><strong>Código QR por mesa.</strong> El pedido llega con el número de mesa puesto.</figcaption>
+        <img src="assets/screens/qr.png" alt="Hoja con el código QR de cada mesa, lista para recortar" loading="lazy" />
+        <figcaption><strong>Un código por mesa.</strong> Todos en una sola impresión. El pedido llega con el número de mesa puesto.</figcaption>
       </figure>
     </div>
   </div>
@@ -660,9 +664,15 @@
       </div>
 
       <div class="feature-card">
+        <div class="feature-icon">🥩</div>
+        <h3>Opciones y notas</h3>
+        <p>Término de la carne, extras con su precio, "sin cebolla". El cliente lo elige, la cocina lo lee y el total ya lo incluye.</p>
+      </div>
+
+      <div class="feature-card">
         <div class="feature-icon">🔄</div>
         <h3>Pago anticipado o al final</h3>
-        <p>Elige el modo que va con tu restaurante: el cliente paga antes de que cocina empiece, o al terminar de comer. Cambiable en cualquier momento.</p>
+        <p>Elige el modo que va con tu restaurante: el cliente paga antes de que cocina empiece, o al terminar de comer (la cocina empieza enseguida y la mesa queda como cuenta abierta).</p>
       </div>
 
       <div class="feature-card">
@@ -681,14 +691,20 @@
 
       <div class="feature-card">
         <div class="feature-icon">📸</div>
-        <h3>Verificación de comprobantes con OCR</h3>
+        <h3>Lectura del comprobante</h3>
         <p>El cliente sube la captura del pago. El sistema lee el monto y el ID de transacción y avisa si algo no coincide. La foto está a un toque en la tarjeta del pedido.</p>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon">🚨</div>
-        <h3>Detección de fraude</h3>
-        <p>Detecta comprobantes duplicados por huella de imagen o por ID de transacción repetido. Muestra alerta en el dashboard antes de que apruebes.</p>
+        <h3>Alerta de comprobante repetido</h3>
+        <p>Avisa si la misma foto o el mismo número de transacción ya se usó. Un comprobante falso bien hecho puede pasar: por eso existe el cuadre.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🏦</div>
+        <h3>Cuadre contra tu banco</h3>
+        <p>Una captura se puede falsificar; el dinero en tu cuenta no. Al cierre marcas los pagos que ves en el banco y sabes cuántos faltan y cuánto suman. También cuadras el efectivo.</p>
       </div>
 
       <div class="feature-card">
@@ -706,6 +722,18 @@
       <div class="feature-group-label">Gestión y configuración</div>
 
       <div class="feature-card">
+        <div class="feature-icon">📝</div>
+        <h3>Pega tu carta y listo</h3>
+        <p>Copia tu carta de Word o WhatsApp, pégala y revisa cómo queda antes de guardar. No hay que escribir plato por plato.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Ventas de cada día</h3>
+        <p>Por forma de pago, por hora y por plato, con los últimos siete días. Descarga un archivo para Excel y pásalo a tu contador.</p>
+      </div>
+
+      <div class="feature-card">
         <div class="feature-icon">💰</div>
         <h3>IVA y cargo de servicio configurables</h3>
         <p>Elige si el IVA está incluido en los precios o se suma al final. Agrega cargo por servicio: porcentaje, tarifa fija o ambos. Vista previa en vivo antes de guardar.</p>
@@ -720,15 +748,20 @@
       <div class="feature-card">
         <div class="feature-icon">👥</div>
         <h3>Gestión de personal</h3>
-        <p>Crea cuentas para cada miembro del equipo y asigna roles: puede editar la carta, verificar pagos o ver la cocina — de forma independiente.</p>
+        <p>Crea cuentas para cada miembro del equipo y elige qué puede hacer: editar la carta, cobrar o ver la cocina. Solo el dueño cambia la cuenta donde llega el dinero.</p>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon">💾</div>
         <h3>Backups con un comando</h3>
-        <p>Un solo comando guarda toda la base de datos (menú, órdenes, configuración) en un archivo SQL. Restaurar es igual de simple.</p>
+        <p>Un solo comando guarda la carta, los pedidos, los cierres y las fotos en un archivo. Restaurar es igual de simple, y antes guarda lo que tienes.</p>
       </div>
 
+    </div>
+
+    <div class="usecase" id="limits" style="margin-top:2.5rem;">
+      <h3>Lo que no hace</h3>
+      <p><strong>No emite facturas ni notas de venta</strong> del SRI: sigue usando tu facturación actual. <strong>No está conectado a ningún banco</strong>: tú miras la app del banco y marcas. Tus clientes deben estar en el WiFi del local, y su celular necesita internet para pagar con DeUna o transferencia. No maneja domicilios, inventario ni reservas.</p>
     </div>
   </div>
 </section>
@@ -751,19 +784,19 @@
       </div>
       <div class="usecase">
         <h3>📦 Llegan los pedidos</h3>
-        <p>Los pedidos aparecen solos en el panel. Cada tarjeta muestra los platos, el total, el método de pago y la foto del comprobante.</p>
+        <p>Suena una campana y el pedido aparece solo en el panel. Cada tarjeta muestra los platos, el total, el método de pago y la foto del comprobante.</p>
       </div>
       <div class="usecase">
         <h3>🔍 Verificación</h3>
-        <p>Para pagos digitales el OCR lee el comprobante y tú lo confirmas con la foto a la vista. Efectivo o tarjeta: "Ya cobré". El sistema alerta si detecta fraude.</p>
+        <p>Para pagos digitales el OCR lee el comprobante y tú lo confirmas con la foto a la vista. Efectivo o tarjeta: "Cobrar", con el vuelto calculado.</p>
       </div>
       <div class="usecase">
         <h3>👨‍🍳 Cocina</h3>
-        <p>Al confirmar el pago, el pedido llega a la cocina al instante. Al marcarlo "Listo para servir", el celular del cliente lo anuncia.</p>
+        <p>Al confirmar el pago (o enseguida, si cobras al final) el pedido llega a la cocina con sus opciones y notas. Al marcarlo "Listo para servir", el celular del cliente lo anuncia.</p>
       </div>
       <div class="usecase">
         <h3>🌙 Cierre</h3>
-        <p>El panel muestra el total cobrado del día. Ejecute <code style="font-size:0.8rem;background:#f3f4f6;padding:1px 5px;border-radius:4px;">./elgatomenu backup</code> antes de cerrar.</p>
+        <p>En <strong>Ventas</strong> compare los pagos digitales con su banco y cuente el efectivo. Ejecute <code style="font-size:0.8rem;background:#f3f4f6;padding:1px 5px;border-radius:4px;">./elgatomenu backup</code> antes de cerrar.</p>
       </div>
     </div>
   </div>
@@ -774,7 +807,7 @@
   <div class="section-inner">
     <div class="section-label">Métodos de pago</div>
     <h2 class="section-title">Los métodos que ya usa tu clientela</h2>
-    <p class="section-sub">Activa solo los que aceptas. Cada método digital genera una pantalla de pago automática con temporizador de 15 minutos.</p>
+    <p class="section-sub">Activa solo los que aceptas. Con pago anticipado, el cliente tiene 15 minutos para pagar; con pago al final, paga cuando termina.</p>
 
     <div class="payments-grid">
       <div class="payment-pill"><span class="dot dot-digital"></span> DeUna (Banco Pichincha)</div>
@@ -795,7 +828,7 @@
 <section class="section deploy" id="install">
   <div class="section-inner">
     <div class="section-label">Instalación</div>
-    <h2 class="section-title">Funcionando en menos de 10 minutos</h2>
+    <h2 class="section-title">Instálalo una tarde, úsalo desde mañana</h2>
     <p class="section-sub">Sin conocimientos de programación. Solo una computadora, Docker y el asistente de instalación.</p>
 
     <div class="steps">
@@ -817,7 +850,7 @@
         <div class="step-num">3</div>
         <div>
           <h3>Configura tu restaurante</h3>
-          <p>Entra al dashboard, ajusta nombre, IVA, método de cobro y moneda. Agrega categorías y platos. Imprime el QR de cada mesa. ¡Listo para abrir!</p>
+          <p>Entra al dashboard, ajusta nombre, IVA, método de cobro y moneda. Pega tu carta. Imprime los QR de todas las mesas. ¡Listo para abrir!</p>
         </div>
       </div>
     </div>
@@ -855,7 +888,7 @@ cd elgatomenu
           Disco: 20 GB libres<br>
           SO: Windows 10, macOS 12 o Ubuntu 20<br>
           Red: WiFi (recomendado cable Ethernet)<br>
-          Sin internet durante el servicio
+          Internet: para instalar, actualizar y que tus clientes paguen
         </div>
       </div>
     </div>
@@ -893,7 +926,7 @@ cd elgatomenu
         <ul>
           <li>Creación de categorías y platos</li>
           <li>Subida de fotos optimizadas</li>
-          <li>Configuración de IVA por plato si aplica</li>
+          <li>Opciones y extras de cada plato</li>
           <li>Revisión final antes de la entrega</li>
         </ul>
         <a href="mailto:warionv@gmail.com?subject=ElGatoMenu+Menu" class="service-cta service-cta-primary">Solicitar cotización →</a>
@@ -902,10 +935,10 @@ cd elgatomenu
       <div class="service-card">
         <h3>Desarrollo a medida</h3>
         <div class="price">Por hora o proyecto</div>
-        <p>¿Necesitas algo que no está en ElGatoMenu? Es posible agregar funciones específicas para tu negocio: integraciones, reportes, impresoras de tickets u otras personalizaciones.</p>
+        <p>¿Necesitas algo que no está en ElGatoMenu? Es posible agregar funciones específicas para tu negocio: integraciones, reportes propios, impresión automática u otras personalizaciones.</p>
         <ul>
           <li>Integración con impresoras térmicas</li>
-          <li>Reportes y exportación de datos</li>
+          <li>Reportes a tu medida</li>
           <li>Personalización de marca y colores</li>
           <li>Funciones específicas de tu negocio</li>
         </ul>

@@ -106,6 +106,17 @@
     .nav-brand span:last-child, .footer-brand span:last-child { font-family: 'Fraunces', Georgia, serif; font-weight: 600; }
     nav { background: rgba(251,247,241,.92) !important; }
     .btn-primary { background: linear-gradient(135deg, #f2744a, #e2552c 50%, #b93a1c) !important; color: #fff !important; box-shadow: 0 8px 22px -8px rgb(200 67 31 / .55); }
+      /* The list items are flex rows: keep text and commands flowing as one line */
+    .steps-list li { display:block; position:relative; padding-left:2.4rem; }
+    .steps-list li::before { position:absolute; left:0; top:0.1rem; }
+    code { overflow-wrap:anywhere; }
+    /* Phones: long commands and wide tables scroll inside their own box */
+    .code-wrap, .order-card-demo { max-width:100%; overflow-x:auto; }
+    .code-wrap pre { overflow-x:auto; }
+    @media (max-width: 720px) { .border-table { display:block; overflow-x:auto; } }
+    footer nav { background:none !important; border:0; position:static; backdrop-filter:none; }
+    button.btn { border:0; font-family:inherit; cursor:pointer; }
+    .cmd-code { min-width:0; overflow-wrap:anywhere; }
   </style>
 </head>
 <body>
@@ -170,7 +181,7 @@
       <div class="cmd-row"><span class="cmd-label">Logs de base de datos</span><span class="cmd-code">./elgatomenu logs db</span></div>
       <div class="cmd-row"><span class="cmd-label">Ver URLs de red</span><span class="cmd-code">./elgatomenu hostname</span></div>
       <div class="cmd-row"><span class="cmd-label">Hacer backup</span><span class="cmd-code">./elgatomenu backup</span></div>
-      <div class="cmd-row"><span class="cmd-label">Restaurar backup</span><span class="cmd-code">./elgatomenu restore backups/archivo.sql</span></div>
+      <div class="cmd-row"><span class="cmd-label">Restaurar backup</span><span class="cmd-code">./elgatomenu restore backups/archivo.tar.gz</span></div>
       <div class="cmd-row"><span class="cmd-label">Actualizar</span><span class="cmd-code">./elgatomenu update</span></div>
       <div class="cmd-row"><span class="cmd-label">Crear cuenta admin</span><span class="cmd-code">./elgatomenu add-owner</span></div>
       <div class="cmd-row"><span class="cmd-label">Ver ayuda</span><span class="cmd-code">./elgatomenu help</span></div>
@@ -192,14 +203,14 @@
       </div>
       <div class="role-card">
         <h4>💳 Pagos</h4>
-        <p>Puede verificar y rechazar órdenes en el dashboard de pagos.</p>
+        <p>Puede cobrar, verificar y rechazar pedidos, ver las ventas y hacer el cuadre del día.</p>
       </div>
       <div class="role-card">
         <h4>👨‍🍳 Cocina</h4>
         <p>Puede ver y completar órdenes en la pantalla de cocina.</p>
       </div>
     </div>
-    <p style="margin-top:1rem;">Los usuarios sin rol asignado pueden iniciar sesión pero no pueden hacer nada. Los <strong>Admins</strong> tienen acceso completo a todo, incluyendo Ajustes y Equipo. Tu cuenta (creada durante la instalación) siempre es admin.</p>
+    <p style="margin-top:1rem;">Los usuarios sin rol asignado pueden iniciar sesión pero no pueden hacer nada. Los <strong>Admins</strong> tienen acceso completo a todo, incluyendo Ajustes y Equipo. Tu cuenta (creada durante la instalación) siempre es admin. Solo un admin puede cambiar la cuenta de DeUna o del banco.</p>
 
     <div class="callout callout-info">
       <span class="callout-icon">💡</span>
@@ -253,14 +264,18 @@
 
     <h3>Crear un backup</h3>
     <div class="code-wrap"><pre><span class="kw">./elgatomenu</span> backup</pre></div>
-    <p style="margin-top:0.5rem;">Guarda un archivo como <code>backups/elgatomenu_db_20260516_093000.sql</code> en la carpeta del proyecto.</p>
-    <p>El backup incluye: categorías y platos, órdenes e historial de pagos, configuración del restaurante y cuentas de administrador.</p>
-    <p><strong>No incluye</strong> imágenes de comprobantes ni fotos de platos (están en volúmenes Docker).</p>
+    <p style="margin-top:0.5rem;">Guarda un archivo como <code>backups/elgatomenu_20261228_213000.tar.gz</code> en la carpeta del proyecto.</p>
+    <p>Incluye la carta, los pedidos, los cierres, la configuración, las cuentas y <strong>las fotos</strong> (platos, QR de pago y comprobantes). Cuídalo como la llave de la caja.</p>
+
+    <h3>Que se haga solo cada noche</h3>
+    <p>En Linux o Mac, ejecuta <code>crontab -e</code> y agrega esta línea con tu carpeta:</p>
+    <div class="code-wrap"><pre>30 23 * * * cd /home/tu-usuario/elgatomenu &amp;&amp; ./elgatomenu backup >> backups/log.txt 2>&amp;1</pre></div>
+    <p>Los archivos viejos no se borran solos: elimínalos de vez en cuando.</p>
 
     <h3>Frecuencia recomendada</h3>
     <ul style="margin-left:1.5rem;font-size:0.9rem;color:var(--gray-600);line-height:2;">
       <li><strong>Diariamente</strong> — al final de cada jornada</li>
-      <li><strong>Antes de cada actualización</strong> — siempre haz backup antes de <code>./elgatomenu update</code></li>
+      <li><strong>Antes de cada actualización</strong> — desde la 0.4.0, <code>./elgatomenu update</code> hace uno solo</li>
       <li><strong>Después de cambios grandes en la carta</strong> — cuando reestructures el menú significativamente</li>
     </ul>
 
@@ -273,13 +288,16 @@
     </ul>
 
     <h3>Restaurar desde backup</h3>
-    <div class="code-wrap"><pre><span class="kw">./elgatomenu</span> restore backups/elgatomenu_db_20260516_093000.sql</pre></div>
+    <div class="code-wrap"><pre><span class="kw">./elgatomenu</span> restore backups/elgatomenu_20261228_213000.tar.gz</pre></div>
     <div class="callout callout-danger" style="margin-top:0.75rem;">
       <span class="callout-icon">⚠️</span>
-      <span><strong>Advertencia:</strong> esto sobreescribe la base de datos actual. Todos los cambios desde el backup se perderán. El sistema pedirá confirmación antes de proceder.</span>
+      <span><strong>Reemplaza lo que hay hoy</strong> (carta, pedidos, cuentas y fotos). Pide confirmación y antes guarda otro backup de lo que tienes, para que puedas volver.</span>
     </div>
-    <p style="margin-top:0.75rem;">Después de restaurar, reinicia:</p>
-    <div class="code-wrap"><pre><span class="kw">./elgatomenu</span> restart</pre></div>
+    <p style="margin-top:0.75rem;">Después, todos inician sesión de nuevo. Los backups anteriores a la 0.4.0 (<code>.sql</code>) también sirven, pero nunca tuvieron las fotos.</p>
+    <div class="callout callout-danger" style="margin-top:0.75rem;">
+      <span class="callout-icon">⚠️</span>
+      <span><strong>Antes de la 0.4.0, <code>restore</code> decía "Database restored" sin restaurar nada</strong> si ya había datos. Si lo usaste, actualiza y restaura el mismo archivo otra vez. Y prueba una restauración antes de necesitarla.</span>
+    </div>
   </section>
 
   <hr class="divider" />
@@ -288,7 +306,7 @@
     <h2>Actualizar ElGatoMenu</h2>
     <div class="code-wrap"><pre><span class="kw">./elgatomenu</span> backup
 <span class="kw">./elgatomenu</span> update</pre></div>
-    <p style="margin-top:0.75rem;">Siempre haz backup primero. El comando de actualización:</p>
+    <p style="margin-top:0.75rem;">Si vienes de la 0.3.0 o anterior, haz el backup tú primero. Desde la 0.4.0, <code>update</code> lo hace solo, y luego:</p>
     <ol class="steps-list">
       <li>Descarga la versión más reciente desde GitHub</li>
       <li>Reconstruye la aplicación web</li>

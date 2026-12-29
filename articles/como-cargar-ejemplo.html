@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cómo cargar una carta de ejemplo — ElGatoMenu</title>
-  <meta name="description" content="Guía paso a paso para ejecutar los scripts Python de ejemplo y cargar una carta completa en ElGatoMenu en segundos." />
+  <title>Cómo pegar tu carta — ElGatoMenu</title>
+  <meta name="description" content="Pega tu carta desde Word o WhatsApp y ElGatoMenu arma categorías, platos y precios." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -86,6 +86,9 @@
     .nav-brand span:last-child, .footer-brand span:last-child { font-family: 'Fraunces', Georgia, serif; font-weight: 600; }
     nav { background: rgba(251,247,241,.92) !important; }
     .btn-primary { background: linear-gradient(135deg, #f2744a, #e2552c 50%, #b93a1c) !important; color: #fff !important; }
+    footer nav { background:none !important; border:0; position:static; backdrop-filter:none; }
+    button.btn { border:0; font-family:inherit; cursor:pointer; }
+    .cmd-code { min-width:0; overflow-wrap:anywhere; }
   </style>
 </head>
 <body>
@@ -114,156 +117,46 @@
 </nav>
 
 <div class="article-header">
-  <div class="badge">🐍 Tutorial</div>
-  <h1>Cómo cargar una carta de ejemplo en ElGatoMenu</h1>
-  <p class="meta">Tiempo estimado: 5 minutos · Solo necesitas Python 3</p>
+  <div class="badge">📝 Tutorial</div>
+  <h1>Cómo pegar tu carta en ElGatoMenu</h1>
+  <p class="meta">ElGatoMenu 0.4.0 o más reciente</p>
 </div>
 
 <div class="article-body">
 
-  <p>Los scripts de ejemplo de ElGatoMenu son archivos Python que se conectan a tu instalación y cargan una carta completa — categorías y platos — en segundos. Ideal para probar el sistema antes de ingresar tu carta real, o como punto de partida que luego editas desde el dashboard.</p>
+  <p>Si tu carta ya está escrita en Word, WhatsApp o en un correo, no hace falta pasarla plato por plato: la copias, la pegas y ElGatoMenu arma las categorías, los platos y los precios.</p>
 
-  <h2>Lo que necesitas</h2>
+  <h2>El formato</h2>
   <ul>
-    <li><strong>ElGatoMenu instalado y funcionando</strong> en tu computadora o red local (<a href="../pages/install.html" style="color:var(--green);">guía de instalación</a>)</li>
-    <li><strong>Python 3</strong> instalado en la computadora desde donde ejecutas el script (puede ser la misma o una diferente a la del servidor)</li>
-    <li>Tu <strong>correo y contraseña de administrador</strong> de ElGatoMenu</li>
-    <li>El <strong>archivo .py</strong> descargado desde la página de <a href="../pages/examples.html" style="color:var(--green);">Ejemplos</a></li>
+    <li><strong>Un plato por línea, con el precio al final.</strong> Sirve <code>5.50</code>, <code>5,50</code> o <code>$5.50</code>.</li>
+    <li><strong>Una línea sin precio es una categoría.</strong></li>
+    <li>La descripción va después de un guion o entre paréntesis.</li>
   </ul>
+  <div class="code-wrap"><pre>Platos fuertes
+Seco de pollo - con arroz y maduro 5.50
+Churrasco (con papas y huevo) 8,50
 
-  <div class="callout callout-info">
-    <span class="callout-icon">ℹ️</span>
-    <span>Los scripts no modifican la configuración del restaurante (nombre, IVA, métodos de pago). Solo crean categorías y platos. Puedes ejecutarlos sobre una instalación recién configurada.</span>
-  </div>
+Bebidas
+Jugo natural $1.75</pre></div>
 
-  <h2>Paso 1 — Verifica que Python 3 esté instalado</h2>
+  <h2>Los pasos</h2>
+  <ol style="margin-left:1.5rem;line-height:2;">
+    <li>En el panel, abre <strong>Carta</strong> y toca <strong>Pegar carta</strong>.</li>
+    <li>Pega el texto. Al lado ves cómo queda; todavía no se guarda nada.</li>
+    <li>Si algo no está bien, corrígelo ahí mismo.</li>
+    <li>Toca <strong>Agregar … platos a la carta</strong>.</li>
+  </ol>
+  <img src="../assets/screens/paste.png" alt="La carta pegada a la izquierda y el resultado a la derecha" style="width:100%;border-radius:14px;margin:1.5rem 0;" loading="lazy" />
 
-  <div class="os-tabs">
-    <button class="os-tab active" onclick="switchOS('windows', this)">🪟 Windows</button>
-    <button class="os-tab" onclick="switchOS('mac', this)">🍎 Mac / Linux</button>
-  </div>
+  <h2>Si algo no sale como esperabas</h2>
+  <h3>Un plato aparece como categoría</h3>
+  <p>No se reconoció su precio. Escríbelo al final con decimales o con el signo: <code>Combo 2 $6</code> o <code>Combo 2 6.00</code>.</p>
+  <h3>Un plato no se agregó</h3>
+  <p>Ya había uno con ese nombre en la misma categoría. Pegar la carta otra vez no duplica platos ni cambia precios; el precio se cambia con ✏️.</p>
+  <h3>No veo "Pegar carta"</h3>
+  <p>Tu versión es anterior a la 0.4.0 (<a href="../pages/admin.html#update" style="color:var(--green);">cómo actualizar</a>), o tu cuenta no tiene el rol Menú.</p>
 
-  <div class="os-panel active" id="panel-windows">
-    <p>Abre la <strong>Símbolo del sistema</strong> (busca "cmd" en el menú Inicio) y ejecuta:</p>
-    <div class="code-wrap"><pre>python --version</pre></div>
-    <p>Deberías ver algo como <code>Python 3.12.x</code>. Si ves un error o una versión 2.x, descarga Python 3 desde <a href="https://www.python.org/downloads/windows/" target="_blank" style="color:var(--green);">python.org/downloads</a> y asegúrate de marcar <strong>"Add Python to PATH"</strong> durante la instalación.</p>
-  </div>
-
-  <div class="os-panel" id="panel-mac">
-    <p>Abre la <strong>Terminal</strong> y ejecuta:</p>
-    <div class="code-wrap"><pre>python3 --version</pre></div>
-    <p>Si ves <code>Python 3.x.x</code> estás listo. Si no, instálalo con <code>brew install python3</code> (Mac) o <code>sudo apt install python3</code> (Ubuntu/Debian).</p>
-  </div>
-
-  <h2>Paso 2 — Descarga el script</h2>
-  <p>Ve a la página de <a href="../pages/examples.html" style="color:var(--green);">Ejemplos</a>, elige el tipo de restaurante que más se parezca al tuyo y haz clic en <strong>⬇ Descargar script</strong>. Guarda el archivo <code>.py</code> en una carpeta de fácil acceso, por ejemplo en tu Escritorio o en Documentos.</p>
-
-  <h2>Paso 3 — Abre la terminal en esa carpeta</h2>
-
-  <div class="os-tabs">
-    <button class="os-tab active" onclick="switchOS2('windows', this)">🪟 Windows</button>
-    <button class="os-tab" onclick="switchOS2('mac', this)">🍎 Mac / Linux</button>
-  </div>
-
-  <div class="os-panel active" id="panel2-windows">
-    <p>Navega hasta la carpeta donde guardaste el script en el Explorador de archivos. Haz clic en la barra de direcciones y escribe <code>cmd</code>, luego presiona Enter. Se abrirá la Símbolo del sistema ya posicionada en esa carpeta.</p>
-  </div>
-  <div class="os-panel" id="panel2-mac">
-    <p>Abre la Terminal y navega con <code>cd</code>:</p>
-    <div class="code-wrap"><pre>cd ~/Desktop   <span class="cm"># o donde guardaste el script</span></pre></div>
-  </div>
-
-  <h2>Paso 4 — Ejecuta el script</h2>
-  <p>El script necesita saber la URL de tu ElGatoMenu. Si lo corres en la misma computadora del servidor, usa <code>http://localhost:3000</code>. Si lo corres desde otra computadora en la misma red, usa la IP del servidor (la misma que aparece en los QR de las mesas).</p>
-
-  <div class="os-tabs">
-    <button class="os-tab active" onclick="switchOS3('windows', this)">🪟 Windows</button>
-    <button class="os-tab" onclick="switchOS3('mac', this)">🍎 Mac / Linux</button>
-  </div>
-
-  <div class="os-panel active" id="panel3-windows">
-    <div class="code-wrap"><pre><span class="cm"># Reemplaza la IP con la de tu servidor</span>
-set <span class="kw">ELGATOMENU_HOST</span>=http://192.168.1.50:3000
-python load_chifa.py</pre></div>
-    <p>O en una sola línea:</p>
-    <div class="code-wrap"><pre><span class="cm"># PowerShell</span>
-$env:<span class="kw">ELGATOMENU_HOST</span>="http://192.168.1.50:3000"; python load_chifa.py</pre></div>
-  </div>
-
-  <div class="os-panel" id="panel3-mac">
-    <div class="code-wrap"><pre><span class="kw">ELGATOMENU_HOST</span>=http://192.168.1.50:3000 python3 load_chifa.py
-
-<span class="cm"># O si el servidor está en la misma computadora:</span>
-python3 load_chifa.py</pre></div>
-  </div>
-
-  <h2>Paso 5 — Ingresa tus credenciales</h2>
-  <p>El script te pedirá el correo y la contraseña de administrador de ElGatoMenu. La contraseña no se muestra mientras la escribes (los caracteres están ocultos):</p>
-  <div class="code-wrap"><pre>🍜  ElGatoMenu — Cargando carta: Chifa El Dragón de Oro
-    Servidor: http://192.168.1.50:3000
-
-  Correo del administrador: admin@mirestaurante.com
-  Contraseña:
-
-  Iniciando sesión...
-  ✓ Sesión iniciada
-
-  Categoría: 🍜 Sopas y entradas
-    ✓ 🥟 Wantán frito  —  $3.50
-    ✓ 🍜 Sopa wantán   —  $4.00
-    ✓ 🌯 Rollos primavera  —  $3.00
-    ✓ 🌽 Sopa de pollo con maíz  —  $3.50
-  ...
-
-  ✅ Carta 'Chifa El Dragón de Oro' cargada correctamente.
-     Abre http://192.168.1.50:3000 para verla.</pre></div>
-
-  <h2>¿Y ahora?</h2>
-  <p>Abre ElGatoMenu en tu navegador (<code>http://{tu-ip}:3000</code>) y verás la carta cargada con todas las categorías y platos. Desde el dashboard puedes:</p>
-  <ul>
-    <li>Cambiar nombres y precios de cualquier plato con ✏️</li>
-    <li>Agregar fotos a cada plato</li>
-    <li>Renombrar o eliminar categorías</li>
-    <li>Ocultar los platos que no tienes disponibles</li>
-  </ul>
-
-  <div class="callout">
-    <span class="callout-icon">💡</span>
-    <span><strong>¿Quieres adaptar el script a tu propia carta?</strong> Abre el archivo <code>.py</code> con cualquier editor de texto (Notepad, TextEdit, VS Code). La carta está definida como una lista de Python al inicio del archivo — edita los nombres, precios y descripciones según tu menú real.</span>
-  </div>
-
-  <h2>Errores comunes</h2>
-
-  <h3>«Login fallido — verifica tus credenciales»</h3>
-  <p>El correo o la contraseña no son correctos. Prueba iniciando sesión manualmente en <code>http://{tu-ip}:3000/dashboard/login</code> para confirmarlo.</p>
-
-  <h3>«HTTP 404» o «Connection refused»</h3>
-  <p>La URL del servidor es incorrecta o ElGatoMenu no está corriendo. Verifica con <code>./elgatomenu status</code> y asegúrate de que la IP en <code>ELGATOMENU_HOST</code> es la correcta.</p>
-
-  <h3>«python» no se reconoce (Windows)</h3>
-  <p>Python no está en el PATH. Reinstala Python desde <a href="https://www.python.org/downloads/windows/" target="_blank" style="color:var(--green);">python.org</a> marcando la opción <strong>"Add Python to PATH"</strong>.</p>
-
-  <h3>El script crea platos duplicados</h3>
-  <p>Si ejecutas el script dos veces, se crean las categorías y platos por duplicado. Elimina las categorías duplicadas desde la pestaña <strong>Carta</strong> en el dashboard.</p>
-
-  <!-- RELATED EXAMPLES -->
-  <div class="example-links">
-    <a href="../examples/load_chifa.py" download class="example-link-card">
-      <div class="icon">🍜</div>
-      <h4>load_chifa.py</h4>
-      <p>Chifa · 5 categorías · 24 platos</p>
-    </a>
-    <a href="../examples/load_marisqueria.py" download class="example-link-card">
-      <div class="icon">🦞</div>
-      <h4>load_marisqueria.py</h4>
-      <p>Marisquería · 5 categorías · 27 platos</p>
-    </a>
-    <a href="../examples/load_andes.py" download class="example-link-card">
-      <div class="icon">🏔️</div>
-      <h4>load_andes.py</h4>
-      <p>Sierra andina · 5 categorías · 26 platos</p>
-    </a>
-  </div>
+  <p style="margin-top:2rem;">¿Solo quieres probar? Copia una de las <a href="../pages/examples.html" style="color:var(--green);">cartas de ejemplo</a>.</p>
 
 </div>
 
@@ -281,28 +174,6 @@ python3 load_chifa.py</pre></div>
 </footer>
 
 <script>
-function switchOS(os, btn) {
-  document.querySelectorAll('.os-tab').forEach(function(t) { t.classList.remove('active'); });
-  document.querySelectorAll('.os-panel').forEach(function(p) { p.classList.remove('active'); });
-  btn.classList.add('active');
-  document.getElementById('panel-' + os).classList.add('active');
-}
-function switchOS2(os, btn) {
-  btn.parentElement.querySelectorAll('.os-tab').forEach(function(t) { t.classList.remove('active'); });
-  document.querySelectorAll('#panel2-windows, #panel2-mac').forEach(function(p) { p.classList.remove('active'); });
-  btn.classList.add('active');
-  document.getElementById('panel2-' + os).classList.add('active');
-}
-function switchOS3(os, btn) {
-  btn.parentElement.querySelectorAll('.os-tab').forEach(function(t) { t.classList.remove('active'); });
-  document.querySelectorAll('#panel3-windows, #panel3-mac').forEach(function(p) { p.classList.remove('active'); });
-  btn.classList.add('active');
-  document.getElementById('panel3-' + os).classList.add('active');
-}
-function toggleNav() {
-  document.getElementById('nav-toggle').classList.toggle('open');
-  document.getElementById('nav-mobile').classList.toggle('open');
-}
 </script>
 </body>
 </html>
